@@ -65,7 +65,7 @@ main{padding-top:var(--nav)}
 #contact .slash::after{content:"";position:absolute;right:14px;top:0;bottom:0;width:2px;background:var(--mg);opacity:.7}
 .diag{position:relative}
 .pix{position:relative}
-#insta{z-index:3}
+#insta{z-index:3;justify-content:flex-start;padding-top:28px}
 .songpill{position:fixed;left:18px;bottom:18px;z-index:45;display:flex;align-items:center;gap:10px;padding:9px 14px;font:12px var(--mono);color:var(--ink);background:rgba(7,6,13,.88);border:1px solid var(--mg);border-radius:30px;cursor:pointer;box-shadow:0 0 18px rgba(255,43,214,.35)}
 .songpill[hidden]{display:none}
 .songpill b{font:13px var(--big);color:var(--mg)}
@@ -116,6 +116,7 @@ h2{font:clamp(34px,5vw,54px)/1 var(--big);margin:0}
 .btn.gr{border-color:var(--gr);color:var(--gr)}
 .btn.gr:hover{background:var(--gr);color:var(--bg)}
 .btn.mg{border-color:var(--mg);color:var(--mg)}
+.hbtns .br{flex-basis:100%;height:0}
 .btn.or{border-color:var(--or);color:var(--or)}
 /* top page buttons: colors cycle through the neon set on hover */
 .hbtns .btn:hover,.hbtns .btn:focus-visible{animation:neoncycle .8s steps(1) infinite;transform:translateY(-2px)}
@@ -313,7 +314,7 @@ footer a:hover{color:var(--mg)}
 .igp .handle{font:600 15px var(--mono);color:var(--mg)}
 .igp .igline{font:13px/1.6 var(--mono);color:var(--dim);margin:0}
 .igp .btn{margin-top:6px}
-.iggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,calc((100vh - var(--nav) - 230px) * 4 / 3),820px)}
+.iggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,calc((100vh - var(--nav) - 250px) * 4 / 3),800px)}
 .iggrid a{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:4px;border:1px solid var(--line);background:var(--panel)}
 .iggrid img{width:100%;height:100%;object-fit:cover;transition:transform .45s,filter .3s}
 .iggrid a::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(34,243,255,.55),rgba(255,43,214,.6)),repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px);background-blend-mode:normal;opacity:0;transition:opacity .25s}
@@ -421,6 +422,7 @@ html.gated .gate{display:grid}
       <div class="btns hbtns rv" style="--d:4">
         <a class="btn mg" href="#music" data-go="1">Listen</a>
         <a class="btn gr" href="#game" data-go="2">Play The Game</a>
+        <span class="br" aria-hidden="true"></span>
         <a class="btn or" href="#merch" data-go="4">Merch</a>
         <a class="btn" href="#contact" data-go="7">Contact</a>
       </div>
@@ -694,7 +696,8 @@ let swipeOn = false, pixOn = false, pixCells = null, pixLive = false, crazyOn = 
 setInterval(() => { if (crazyOn && crazyLive) crazy(); }, 70); // keep the static fizzing while paused mid-way
 setInterval(() => { if (pixOn && pixLive) pixel(); }, 80); // keep the static crackling while paused mid-way
 const goM = location.search.match(/go=(\d)/);
-const HOLD = 0.45; // how long the first pages pause, in screen-heights of scrolling
+const HOLD = 0.45;
+const PIXHOLD = 0.6; // merch freezes this many screen-heights of scrolling before the pixel madness starts // how long the first pages pause, in screen-heights of scrolling
 function fit() {
   crazyOn = !still && !goM && !matchMedia("(prefers-reduced-motion:reduce)").matches;
   document.getElementById("game").closest(".pin").dataset.hold = crazyOn ? "1.2" : "0.6";
@@ -712,11 +715,11 @@ function fit() {
   me.style.marginTop = ""; me.style.clipPath = ""; me.style.visibility = "";
   pixOn = !still && !goM && me.offsetHeight <= innerHeight - nav + 2;
   me.style.marginTop = pixOn ? -me.offsetHeight + "px" : "";
-  psp.style.height = pixOn ? innerHeight * 1.5 + "px" : "0px";
+  psp.style.height = pixOn ? innerHeight * (1.5 + PIXHOLD) + "px" : "0px";
   pixCells = null;
   let y = 0; tops = [];
   [...document.querySelector("main").children].filter(el => el.matches(".panel") || el.querySelector(".panel")).forEach(el => {
-    if (el === px) { tops.push(y); tops.push(pixOn ? y + ph.offsetHeight - (innerHeight - nav) + innerHeight * 1.02 : y + ph.offsetHeight); }
+    if (el === px) { tops.push(y); tops.push(pixOn ? y + ph.offsetHeight - (innerHeight - nav) + innerHeight * (1.02 + PIXHOLD) : y + ph.offsetHeight); }
     else if (el === dg) { tops.push(y); tops.push(swipeOn ? y + innerHeight * 1.05 : y + sh.offsetHeight); }
     else tops.push(y);
     y += el.offsetHeight; });
@@ -797,7 +800,7 @@ const PIXC = ["#22f3ff", "#ff2bd6", "#a6ff2e", "#ff8a1f", "#f6f1ff"];
 function pixel() {
   const me = document.getElementById("insta"), cv = document.getElementById("pixfx"), sp = document.querySelector("#pix .spacer");
   const pw = document.querySelector("#merch > .wrap");
-  const H = innerHeight, q = Math.min(1, Math.max(0, (H - sp.getBoundingClientRect().top) / H));
+  const H = innerHeight, q = Math.min(1, Math.max(0, (H - sp.getBoundingClientRect().top - H * PIXHOLD) / H));
   const W = me.offsetWidth, Hm = me.offsetHeight, top = me.getBoundingClientRect().top;
   const cols = Math.round(W / 56), size = W / cols, rows = Math.ceil(Hm / size);
   if (!pixCells || pixCells.cols !== cols || pixCells.rows !== rows) {
@@ -871,7 +874,7 @@ fit(); onScroll();
 if (goM) panels.forEach((p, i) => { if (i !== +goM[1]) (p.closest('.pin') || p).style.display = 'none'; }); if (goM) { fit(); onScroll(); } // test view: one page only
 
 const pM = location.search.match(/pix=([\d.]+)/); // test view: jump into the pixel transition
-if (pM) addEventListener("load", () => { fit(); const sp = document.querySelector("#pix .spacer"); scrollTo({ top: sp.getBoundingClientRect().top + scrollY - innerHeight + innerHeight * +pM[1], behavior: "instant" }); onScroll(); });
+if (pM) addEventListener("load", () => { fit(); const sp = document.querySelector("#pix .spacer"); scrollTo({ top: sp.getBoundingClientRect().top + scrollY - innerHeight + innerHeight * (PIXHOLD + +pM[1]), behavior: "instant" }); onScroll(); });
 const qM = location.search.match(/swipe=([\d.]+)/); // test view: jump into the contact swipe
 if (qM) addEventListener("load", () => { fit(); const d = document.getElementById("diag"); scrollTo(0, d.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight + innerHeight * +qM[1]); onScroll(); });
 // ===== play each page's entrance once, when it shows up =====
