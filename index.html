@@ -286,6 +286,9 @@ h1 i{font-style:normal;display:inline-block;opacity:0;animation:flick .5s steps(
 .topics label:hover input:checked + i{box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent),0 0 24px color-mix(in srgb,var(--c) 55%,transparent)}
 .topics input:focus-visible + i{outline:2px solid var(--cy)}
 .send{align-self:flex-start}
+/* send button: black with red, fills red on hover */
+.btn.hot.send{background:transparent;color:var(--mg)}
+.btn.hot.send:hover,.btn.hot.send:focus-visible{background:var(--mg);color:var(--bg);box-shadow:0 0 8px color-mix(in srgb,var(--mg) 70%,transparent),0 0 24px color-mix(in srgb,var(--mg) 45%,transparent)}
 #contact .cform{border:2px solid var(--cy);box-shadow:0 0 6px rgba(34,243,255,.5),0 0 22px rgba(34,243,255,.22)}
 .tx{font-size:13px;color:var(--gr);min-height:18px;white-space:pre;margin-top:-4px}
 #contact .head{margin-bottom:16px}
