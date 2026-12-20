@@ -16,7 +16,7 @@
 :root{
   --bg:#070708; --panel:#111215; --line:#2a2d32;
   /* logo colors: neon blue (cy), red (mg), boot yellow (gr), plus the control-panel green from the band photo (or) */
-  --cy:#22f3ff; --mg:#ff2626; --gr:#ffdd00; --or:#4fa653;
+  --cy:#22f3ff; --mg:#ff2626; --gr:#ffdd00; --or:#8fe02a;
   --ink:#ffffff; --dim:#a2a8ad;
   --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
   --big:"Bungee", Impact, sans-serif;
@@ -806,7 +806,7 @@ function fit() {
     y += el.offsetHeight; });
 }
 // music -> game: CRT blowout. the music page dies like an old TV, static + glitch takes over, then the game powers on
-const CZ = ["#22f3ff", "#ff2626", "#ffdd00", "#4fa653"];
+const CZ = ["#22f3ff", "#ff2626", "#ffdd00", "#8fe02a"];
 let noiseCv = null;
 function crazy() {
   const cv = document.getElementById("crazy"), mu = document.getElementById("music"), mw = mu.querySelector(":scope > .wrap");
@@ -874,7 +874,7 @@ function crazy() {
   } else { cab.style.removeProperty("transform"); cab.style.filter = ""; }
 }
 // merch -> insta: hacker pixel madness. insta shows up block by block through neon static
-const PIXC = ["#22f3ff", "#ff2626", "#ffdd00", "#4fa653", "#ffffff"];
+const PIXC = ["#22f3ff", "#ff2626", "#ffdd00", "#8fe02a", "#ffffff"];
 function pixel() {
   const me = document.getElementById("insta"), cv = document.getElementById("pixfx"), sp = document.querySelector("#pix .spacer");
   const pw = document.querySelector("#merch > .wrap");
@@ -1097,7 +1097,7 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
 // ===== photo viewer =====
 (() => {
   const v = document.getElementById("view"), im = v.querySelector("img"), n = v.querySelector(".vc"), figs = [...document.querySelectorAll("#photos .photos figure")];
-  const COL = ["#ff2626", "#22f3ff", "#ffdd00", "#4fa653"];
+  const COL = ["#ff2626", "#22f3ff", "#ffdd00", "#8fe02a"];
   let at = 0, sx = null, swiped = false;
   const isOpen = () => v.classList.contains("open");
   const show = i => {
@@ -1131,7 +1131,7 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
 // ===== neon juice: every click bursts, splats and drips =====
 (() => {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const cv = document.getElementById("juice"), g = cv.getContext("2d"), COL = ["#22f3ff", "#ff2626", "#ffdd00", "#4fa653"];
+  const cv = document.getElementById("juice"), g = cv.getContext("2d"), COL = ["#22f3ff", "#ff2626", "#ffdd00", "#8fe02a"];
   let P = [], run = false, last = 0;
   const R = (a, b) => a + Math.random() * (b - a);
   function burst(x, y) {
