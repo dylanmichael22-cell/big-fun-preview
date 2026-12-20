@@ -68,6 +68,7 @@ main{padding-top:var(--nav)}
 #insta{z-index:3;justify-content:flex-start;padding-top:28px}
 .songpill{position:fixed;left:18px;bottom:18px;z-index:45;display:flex;align-items:center;gap:10px;padding:9px 14px;font:12px var(--mono);color:var(--ink);background:rgba(7,6,13,.88);border:1px solid var(--mg);border-radius:30px;cursor:pointer;box-shadow:0 0 18px rgba(255,43,214,.35)}
 .songpill[hidden]{display:none}
+.homebtn{display:none} /* phones only: spinning logo that goes back to the top */
 .songpill b{font:13px var(--big);color:var(--mg)}
 .songpill span{color:var(--dim)}
 .songpill i{width:12px;height:12px;display:inline-block;background:linear-gradient(90deg,var(--cy) 0 3px,transparent 3px 4.5px,var(--mg) 4.5px 7.5px,transparent 7.5px 9px,var(--gr) 9px);animation:eq .5s steps(2) infinite alternate}
@@ -97,6 +98,7 @@ main{padding-top:var(--nav)}
 
 /* first three pages: plain continuous scroll that pauses on each page */
 .pin{position:relative}
+.pin[data-top]{overflow-anchor:none;display:flow-root}
 .panel.calm{box-shadow:none}
 .calm .rv,.calm .pop{opacity:1!important;transform:none!important;animation:none!important}
 .calm h2.gl{animation:none!important}
@@ -267,9 +269,10 @@ h1 i{font-style:normal;display:inline-block;opacity:0;animation:flick .5s steps(
 .shows{background:var(--panel);border:1px dashed var(--line);border-radius:6px;padding:40px;text-align:center;color:var(--dim)}
 .shows p{margin:0 0 20px;font-size:18px}
 footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--dim);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-footer .links{display:flex;gap:18px;flex-wrap:wrap}
-footer a{text-decoration:none;color:var(--cy)}
-footer a:hover{color:var(--mg)}
+footer .links{display:flex;gap:10px;flex-wrap:wrap}
+footer .links a{display:grid;place-items:center;width:44px;height:44px;border:2px solid currentColor;border-radius:6px;transition:transform .15s}
+footer .links svg{width:22px;height:22px;display:block}
+footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s steps(1) infinite;transform:translateY(-2px)}
 
 /* ---------- phones + small screens ---------- */
 @media (max-width:900px){
@@ -297,6 +300,9 @@ footer a:hover{color:var(--mg)}
   /* no menu bar on phones: every page gets a neon button on the top page instead */
   :root{--nav:0px}
   header{display:none}
+  .homebtn{display:block;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:54px;height:54px;border-radius:50%;overflow:hidden;border:2px solid var(--mg);box-shadow:0 0 18px rgba(255,43,214,.6);opacity:0;visibility:hidden;transform:scale(.4);transition:opacity .25s,transform .25s,visibility .25s}
+  .homebtn.show{opacity:1;visibility:visible;transform:none}
+  .homebtn img{display:block;width:100%;height:100%;object-fit:cover;animation:igspin 8s linear infinite}
   .btns .btn{padding:10px 14px;font-size:13px}
   .hbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .hbtns .br{display:none}
@@ -306,7 +312,7 @@ footer a:hover{color:var(--mg)}
 }
 @media (prefers-reduced-motion:reduce){
   .rv,.pop,h1 i{opacity:1!important;transform:none!important;animation:none!important}
-  .panel::after,h2.gl,#top .bgimg,.sticker,.cursor{animation:none!important}
+  .panel::after,h2.gl,#top .bgimg,.sticker,.cursor,.homebtn img{animation:none!important}
 }
 
 /* ===== insta ===== */
@@ -334,6 +340,36 @@ footer a:hover{color:var(--mg)}
   #contact{padding-top:12px;padding-bottom:10px}#contact .head{margin-bottom:10px}#contact .head .tag{display:none}
   #contact .contact{gap:10px}#contact .cform{gap:8px;padding:14px 16px}#contact .cform textarea{height:64px;min-height:0}#contact .cform input{padding-top:8px;padding-bottom:8px}
   #contact footer{margin-top:10px;gap:8px}}
+/* contact on phones: everything on one frozen screen */
+@media (max-width:520px){
+  #insta{justify-content:center;padding:24px 0}
+  .songpill{left:auto;right:12px;bottom:auto;top:12px;width:40px;height:40px;padding:0;gap:0;justify-content:center}
+  .songpill b,.songpill span{font-size:0}
+  /* top page: name + logo up high, buttons at the bottom, the band in between */
+  #top{padding:16px 0 18px;justify-content:stretch}
+  #top > .wrap,#top .hero,#top .hero > div{flex:1;display:flex;flex-direction:column;width:100%}
+  #top .tline{margin:0 0 auto;gap:16px}
+  #top h1{font-size:clamp(60px,18.5vw,78px);transform-origin:left top}
+  #top .sticker{width:84px}
+  #top .loc{margin:24px 0 10px;text-shadow:0 0 8px #000,0 0 3px #000}
+  #top .bgimg{top:84px;background-position:73% 0}
+  #top .shade{background:linear-gradient(180deg,#000 84px,rgba(0,0,0,.35) 150px,transparent 200px),linear-gradient(0deg,rgba(0,0,0,.85) 0,rgba(0,0,0,.45) 230px,transparent 320px)}
+  #top .hbtns .btn:not(:hover):not(:focus-visible){background:rgba(7,6,13,.74)}
+  #contact .term-body{display:none}#contact .term-win .bar{border-bottom:0}
+  #contact .cform input,#contact .cform textarea{font-size:16px;width:100%;min-width:0} /* 16px stops iPhone zooming in when you tap a box */
+  #contact .cform textarea{height:clamp(54px,calc(100svh - 570px),200px);resize:none}
+  #contact .topics{flex-wrap:nowrap;gap:6px;position:relative;padding-top:21px}
+  #contact .topics > span{position:absolute;top:0;left:0}
+  #contact .topics label{flex:1 1 auto}
+  #contact .topics i{flex:1;text-align:center;font-size:12px;padding:7px 4px;white-space:nowrap}
+  #contact .send{width:100%}
+  #contact .tx{margin:0}#contact .tx:empty{display:none}
+  #contact footer{flex-direction:column-reverse;align-items:flex-start;font-size:12px;padding-top:12px}
+}
+@media (max-width:520px) and (max-height:640px){ /* small iPhones: name + email side by side */
+  #contact .cform{display:grid;grid-template-columns:1fr 1fr}
+  #contact .cform > :nth-child(n+3){grid-column:1/-1}
+}
 /* ===== intro gate: tap the logo to enter ===== */
 html.gated{overflow:hidden}
 html.gated main,html.gated header{opacity:0;transform:scale(.86)}
@@ -393,7 +429,6 @@ html.gated .gate{display:grid}
     <button class="gbtn" id="gbtn" type="button" aria-label="Enter the Big Fun site"><i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i><img src="img/logo-cyan.jpg" alt="Big Fun logo"></button>
     <div class="tap">TAP THE LOGO</div>
   </div>
-  <div class="corner">LOS ANGELES // ELECTRO PUNK</div>
   <div class="bars"></div><div class="flash"></div>
 </div>
 
@@ -439,7 +474,7 @@ html.gated .gate{display:grid}
   </div>
 </section></div>
 
-<div class="pin" data-hold="0"><section class="panel calm grid-bg" id="music">
+<div class="pin" data-top="0.4" data-hold="0.4"><section class="panel calm grid-bg" id="music">
   <div class="wrap">
     <div class="head"><h2 class="gl c-cy">MUSIC</h2><span class="tag rv">pick a record, hit play</span></div>
     <div class="deck">
@@ -471,9 +506,10 @@ html.gated .gate{display:grid}
 <canvas class="crazy" id="crazy" aria-hidden="true"></canvas>
 <audio id="introsong" src="music/too-big.mp3#t=2" preload="auto"></audio>
 <div id="ytsong" aria-hidden="true" style="position:fixed;left:0;bottom:0;width:200px;height:200px;opacity:0;z-index:-1;pointer-events:none"></div>
+<a class="homebtn" id="homebtn" href="#top" data-go="0" aria-label="Back to the top"><img src="img/logo-cyan.jpg" alt=""></a>
 <button class="songpill" id="songpill" type="button" hidden><i></i><b>Too Big</b><span>pause</span></button>
 
-<div class="pin" data-hold="0"><section class="panel grid-bg" id="photos">
+<div class="pin" data-top="0.4" data-hold="0.4"><section class="panel grid-bg" id="photos">
   <div class="wrap">
     <div class="head"><h2 class="gl c-mg">PHOTOS</h2><span class="tag rv">live + around</span></div>
     <div class="photos">
@@ -590,11 +626,11 @@ html.gated .gate{display:grid}
     <footer class="rv" style="--d:3">
       <span>© BIG FUN · Los Angeles</span>
       <div class="links">
-        <a href="https://bigfun.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a>
-        <a href="https://www.instagram.com/b.i.g.f.u.n/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.facebook.com/bigfungang/" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://linktr.ee/Bigxfun" target="_blank" rel="noopener">Linktree</a>
-        <a href="https://www.bigxfun.com/contact" target="_blank" rel="noopener">Contact</a>
+        <a class="c-mg" href="https://bigfun.bandcamp.com" target="_blank" rel="noopener" aria-label="Bandcamp" title="Bandcamp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg></a>
+        <a class="c-or" href="https://www.instagram.com/b.i.g.f.u.n/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.3" cy="6.7" r="1.4"/></svg></a>
+        <a class="c-cy" href="https://www.facebook.com/bigfungang/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10.2 4.4 10.2 6v2.5H8v3.8h2.2V22H14v-9.7h2.9l.4-3.8H14z"/></svg></a>
+        <a class="c-gr" href="https://linktr.ee/Bigxfun" target="_blank" rel="noopener" aria-label="Linktree" title="Linktree"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m13.73635 5.85251 4.00467-4.11665 2.3248 2.3808-4.20064 4.00466h5.9085v3.30473h-5.9365l4.22865 4.10766-2.3248 2.3338L12.0005 12.099l-5.74052 5.76852-2.3248-2.3248 4.22864-4.10766h-5.9375V8.12132h5.9085L3.93417 4.11666l2.3248-2.3808 4.00468 4.11665V0h3.4727zm-3.4727 10.30614h3.4727V24h-3.4727z"/></svg></a>
+        <a class="c-mg" href="https://www.bigxfun.com/contact" target="_blank" rel="noopener" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M2.5 6l9.5 7.5L21.5 6"/></g></svg></a>
       </div>
     </footer>
   </div>
@@ -706,6 +742,19 @@ setInterval(() => { if (pixOn && pixLive) pixel(); }, 80); // keep the static cr
 const goM = location.search.match(/go=(\d)/);
 const HOLD = 0.45;
 const PIXHOLD = 0.6; // merch freezes this many screen-heights of scrolling before the pixel madness starts // how long the first pages pause, in screen-heights of scrolling
+// music + photos: pause when the page arrives, scroll through it, pause again at its bottom
+function topHold(pin) { // only pages taller than the screen need the extra pause at the top
+  const p = pin.firstElementChild, nav = document.querySelector("header").offsetHeight;
+  return pin.dataset.top && p.offsetHeight > innerHeight - nav + 2 ? +pin.dataset.top : 0;
+}
+function topFreeze() {
+  const nav = document.querySelector("header").offsetHeight;
+  document.querySelectorAll(".pin[data-top]").forEach(pin => {
+    const p = pin.firstElementChild, hold = innerHeight * topHold(pin), past = hold && nav - pin.getBoundingClientRect().top >= hold;
+    p.style.marginTop = past ? hold + "px" : "";
+    p.style.top = (hold && !past ? nav : Math.min(nav, innerHeight - p.offsetHeight)) + "px";
+  });
+}
 function fit() {
   crazyOn = !still && !goM && !matchMedia("(prefers-reduced-motion:reduce)").matches;
   document.getElementById("game").closest(".pin").dataset.hold = crazyOn ? "1.2" : "0.6";
@@ -713,7 +762,8 @@ function fit() {
   // a page taller than the screen scrolls first, then freezes at its bottom
   const nav = document.querySelector("header").offsetHeight;
   panels.forEach(p => { p.style.top = Math.min(nav, innerHeight - p.offsetHeight) + "px"; });
-  document.querySelectorAll(".pin").forEach(pin => { const hold = pin.dataset.hold !== undefined ? +pin.dataset.hold : HOLD; pin.style.height = (pin.firstElementChild.offsetHeight + innerHeight * hold) + "px"; });
+  document.querySelectorAll(".pin").forEach(pin => { const hold = pin.dataset.hold !== undefined ? +pin.dataset.hold : HOLD; pin.style.height = (pin.firstElementChild.offsetHeight + innerHeight * (hold + topHold(pin))) + "px"; });
+  topFreeze();
   const dg = document.getElementById("diag"), sh = document.getElementById("shows"), ct = document.getElementById("contact"), sp = dg.querySelector(".spacer");
   ct.style.marginTop = ""; swipeOn = !still && !goM && ct.offsetHeight <= innerHeight - nav + 2 && sh.offsetHeight <= innerHeight - nav + 2;   // runs on any screen where both pages fit
   ct.style.marginTop = swipeOn ? -sh.offsetHeight + "px" : "";
@@ -845,6 +895,7 @@ function pixel() {
 }
 function onScroll() {
   const y = scrollY;
+  topFreeze();
   panels.forEach((p, i) => {
     const next = panels[i + 1], w = p.firstElementChild && p.querySelector(":scope > .wrap");
     if (!w) return;
@@ -870,6 +921,7 @@ function onScroll() {
     sl.style.opacity = q > 0 && q < 1 ? 1 : 0;
     sw.style.transform = q ? `scale(${1 - q * 0.05})` : ""; sw.style.opacity = q ? 1 - q * 0.6 : "";
   }
+  document.getElementById("homebtn").classList.toggle("show", y > innerHeight * 0.6);
   let cur = 0; tops.forEach((t, i) => { if (y >= t - innerHeight * 0.4) cur = i; });
   links.forEach(a => a.classList.toggle("on", +a.dataset.go === cur && cur > 0));
 }
