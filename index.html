@@ -15,8 +15,8 @@
 <style>
 :root{
   --bg:#070708; --panel:#111215; --line:#2a2d32;
-  /* logo colors: neon blue (cy), red (mg), boot yellow (gr), plus the control-panel green from the band photo (or) */
-  --cy:#22f3ff; --mg:#ff2626; --gr:#ffdd00; --or:#8fe02a;
+  /* logo colors: neon blue (cy), red (mg), boot yellow (gr), plus orange (or) */
+  --cy:#22f3ff; --mg:#ff2626; --gr:#ffdd00; --or:#ff9500;
   --ink:#ffffff; --dim:#a2a8ad;
   --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
   --big:"Bungee", Impact, sans-serif;
@@ -121,6 +121,12 @@ h2{font:clamp(34px,5vw,54px)/1 var(--big);margin:0}
 .hbtns .br{flex-basis:100%;height:0}
 .hbtns .ph{display:none} /* phone-only buttons */
 .btn.or{border-color:var(--or);color:var(--or)}
+/* neon tube glow on every box, in the box's own color */
+.btn,footer .links a{box-shadow:0 0 6px currentColor,0 0 20px -2px currentColor,inset 0 0 12px -3px currentColor}
+.btn{text-shadow:0 0 12px currentColor}
+.hbtns .btn{box-shadow:0 0 8px currentColor,0 0 26px -2px currentColor,inset 0 0 16px -3px currentColor}
+.btn.hot{box-shadow:0 0 8px var(--mg),0 0 28px -2px var(--mg);text-shadow:none}
+footer .links svg{filter:drop-shadow(0 0 5px currentColor)}
 /* top page buttons: colors cycle through the neon set on hover */
 .hbtns .btn:hover,.hbtns .btn:focus-visible{animation:neoncycle .8s steps(1) infinite;transform:translateY(-2px)}
 @keyframes neoncycle{
@@ -230,7 +236,7 @@ h1 i{font-style:normal;display:inline-block;opacity:0;animation:flick .5s steps(
 
 /* ---------- contact ---------- */
 .contact{display:grid;grid-template-columns:1fr 1.15fr;gap:var(--gap);align-items:stretch}
-.term-win{border:2px solid var(--cy);border-radius:8px;overflow:hidden;background:#000;box-shadow:0 0 50px rgba(34,243,255,.15);display:flex;flex-direction:column}
+.term-win{border:2px solid var(--cy);border-radius:8px;overflow:hidden;background:#000;box-shadow:0 0 8px rgba(34,243,255,.8),0 0 34px rgba(34,243,255,.35);display:flex;flex-direction:column}
 .term-win .bar,.cab .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12px;color:var(--dim)}
 .term-win .bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .term-win .bar b{color:var(--gr);margin-left:6px}
@@ -810,7 +816,7 @@ function fit() {
     y += el.offsetHeight; });
 }
 // music -> game: CRT blowout. the music page dies like an old TV, static + glitch takes over, then the game powers on
-const CZ = ["#22f3ff", "#ff2626", "#ffdd00", "#8fe02a"];
+const CZ = ["#22f3ff", "#ff2626", "#ffdd00", "#ff9500"];
 let noiseCv = null;
 function crazy() {
   const cv = document.getElementById("crazy"), mu = document.getElementById("music"), mw = mu.querySelector(":scope > .wrap");
@@ -878,7 +884,7 @@ function crazy() {
   } else { cab.style.removeProperty("transform"); cab.style.filter = ""; }
 }
 // merch -> insta: hacker pixel madness. insta shows up block by block through neon static
-const PIXC = ["#22f3ff", "#ff2626", "#ffdd00", "#8fe02a", "#ffffff"];
+const PIXC = ["#22f3ff", "#ff2626", "#ffdd00", "#ff9500", "#ffffff"];
 function pixel() {
   const me = document.getElementById("insta"), cv = document.getElementById("pixfx"), sp = document.querySelector("#pix .spacer");
   const pw = document.querySelector("#merch > .wrap");
@@ -1102,7 +1108,7 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
 // ===== photo viewer =====
 (() => {
   const v = document.getElementById("view"), im = v.querySelector("img"), n = v.querySelector(".vc"), figs = [...document.querySelectorAll("#photos .photos figure")];
-  const COL = ["#ff2626", "#22f3ff", "#ffdd00", "#8fe02a"];
+  const COL = ["#ff2626", "#22f3ff", "#ffdd00", "#ff9500"];
   let at = 0, sx = null, swiped = false;
   const isOpen = () => v.classList.contains("open");
   const show = i => {
@@ -1136,7 +1142,7 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
 // ===== neon juice: every click bursts, splats and drips =====
 (() => {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const cv = document.getElementById("juice"), g = cv.getContext("2d"), COL = ["#22f3ff", "#ff2626", "#ffdd00", "#8fe02a"];
+  const cv = document.getElementById("juice"), g = cv.getContext("2d"), COL = ["#22f3ff", "#ff2626", "#ffdd00", "#ff9500"];
   let P = [], run = false, last = 0;
   const R = (a, b) => a + Math.random() * (b - a);
   function burst(x, y) {
