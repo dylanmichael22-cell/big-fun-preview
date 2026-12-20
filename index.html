@@ -276,7 +276,14 @@ h1 i{font-style:normal;display:inline-block;opacity:0;animation:flick .5s steps(
 .topics label{flex-direction:row}
 .topics input{position:absolute;opacity:0;pointer-events:none}
 .topics i{font-style:normal;font-size:13px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--dim);transition:all .15s}
-.topics input:checked + i{border-color:var(--mg);color:var(--bg);background:var(--mg);box-shadow:0 0 14px rgba(255,38,38,.45)}
+/* topic buttons: same colors as the 1-4 boxes, glow on hover, picked one fills with its color */
+.topics label{--c:var(--mg)}
+.topics label:nth-of-type(2){--c:var(--cy)}
+.topics label:nth-of-type(3){--c:var(--or)}
+.topics label:nth-of-type(4){--c:var(--gr)}
+.topics label:hover i,.topics input:focus-visible + i{border-color:var(--c)!important;color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent),0 0 24px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 14px -4px color-mix(in srgb,var(--c) 60%,transparent)}
+.topics label input:checked + i{border-color:var(--c)!important;color:var(--bg);background:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent)}
+.topics label:hover input:checked + i{box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent),0 0 24px color-mix(in srgb,var(--c) 55%,transparent)}
 .topics input:focus-visible + i{outline:2px solid var(--cy)}
 .send{align-self:flex-start}
 #contact .cform{border:2px solid var(--cy);box-shadow:0 0 6px rgba(34,243,255,.5),0 0 22px rgba(34,243,255,.22)}
