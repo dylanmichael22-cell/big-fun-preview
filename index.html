@@ -16,7 +16,7 @@
 :root{
   --bg:#070708; --panel:#111215; --line:#2a2d32;
   /* logo colors: neon blue (cy), red (mg), boot yellow (gr), plus orange (or) */
-  --cy:#22f3ff; --mg:#ff2626; --gr:#ffdd00; --or:#ff7a00;
+  --cy:#22f3ff; --mg:#ff2626; --gr:#ffdd00; --or:#ff8c00;
   --ink:#ffffff; --dim:#a2a8ad;
   --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
   --big:"Bungee", Impact, sans-serif;
@@ -120,6 +120,8 @@ h2{font:clamp(34px,5vw,54px)/1 var(--big);margin:0}
 .hbtns .br{flex-basis:100%;height:0}
 .hbtns .ph{display:none} /* phone-only buttons */
 .btn.or{border-color:var(--or);color:var(--or)}
+/* extra-vivid orange on screens that can show it (Macs, iPhones) */
+@media (color-gamut:p3){:root{--or:color(display-p3 1 .57 0)}}
 /* soft neon glow on boxes + page titles, each in its own color. --g1/--g2 = how strong */
 :root{--g1:55%;--g2:38%}
 .btn,footer .links a{box-shadow:0 0 5px color-mix(in srgb,currentColor var(--g1),transparent),0 0 16px -2px color-mix(in srgb,currentColor var(--g2),transparent),inset 0 0 10px -4px color-mix(in srgb,currentColor var(--g1),transparent)}
@@ -819,7 +821,7 @@ function fit() {
     y += el.offsetHeight; });
 }
 // music -> game: CRT blowout. the music page dies like an old TV, static + glitch takes over, then the game powers on
-const CZ = ["#22f3ff", "#ff2626", "#ffdd00", "#ff7a00"];
+const CZ = ["#22f3ff", "#ff2626", "#ffdd00", "#ff8c00"];
 let noiseCv = null;
 function crazy() {
   const cv = document.getElementById("crazy"), mu = document.getElementById("music"), mw = mu.querySelector(":scope > .wrap");
@@ -887,7 +889,7 @@ function crazy() {
   } else { cab.style.removeProperty("transform"); cab.style.filter = ""; }
 }
 // merch -> insta: hacker pixel madness. insta shows up block by block through neon static
-const PIXC = ["#22f3ff", "#ff2626", "#ffdd00", "#ff7a00", "#ffffff"];
+const PIXC = ["#22f3ff", "#ff2626", "#ffdd00", "#ff8c00", "#ffffff"];
 function pixel() {
   const me = document.getElementById("insta"), cv = document.getElementById("pixfx"), sp = document.querySelector("#pix .spacer");
   const pw = document.querySelector("#merch > .wrap");
@@ -1110,7 +1112,7 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
 // ===== photo viewer =====
 (() => {
   const v = document.getElementById("view"), im = v.querySelector("img"), n = v.querySelector(".vc"), figs = [...document.querySelectorAll("#photos .photos figure")];
-  const COL = ["#ff2626", "#22f3ff", "#ffdd00", "#ff7a00"];
+  const COL = ["#ff2626", "#22f3ff", "#ffdd00", "#ff8c00"];
   let at = 0, sx = null, swiped = false;
   const isOpen = () => v.classList.contains("open");
   const show = i => {
@@ -1144,7 +1146,7 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
 // ===== neon juice: every click bursts, splats and drips =====
 (() => {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const cv = document.getElementById("juice"), g = cv.getContext("2d"), COL = ["#22f3ff", "#ff2626", "#ffdd00", "#ff7a00"];
+  const cv = document.getElementById("juice"), g = cv.getContext("2d"), COL = ["#22f3ff", "#ff2626", "#ffdd00", "#ff8c00"];
   let P = [], run = false, last = 0;
   const R = (a, b) => a + Math.random() * (b - a);
   function burst(x, y) {
