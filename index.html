@@ -424,7 +424,7 @@ html.gated .gate{display:grid}
 .gate .stage{position:relative;display:grid;place-items:center;gap:84px;z-index:1}
 .gbtn{all:unset;position:relative;cursor:pointer;width:min(62vw,340px);aspect-ratio:1;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
 .gbtn img{width:100%;height:100%;border-radius:50%;object-fit:cover;position:relative;z-index:2;
-  box-shadow:0 0 80px rgba(255,38,38,.55),0 0 140px rgba(34,243,255,.35);animation:gbob 2.2s ease-in-out infinite}
+  box-shadow:0 0 0 3px var(--gr),0 0 80px rgba(255,38,38,.55),0 0 140px rgba(34,243,255,.35);animation:gbob 2.2s ease-in-out infinite}
 .gbtn:hover img,.gbtn:focus-visible img{animation:gbob 2.2s ease-in-out infinite,gjit .25s steps(2) infinite}
 @keyframes gbob{50%{transform:translateY(-10px) rotate(4deg) scale(1.03)}}
 @keyframes gjit{50%{filter:drop-shadow(5px 0 0 var(--mg)) drop-shadow(-5px 0 0 var(--cy))}}
