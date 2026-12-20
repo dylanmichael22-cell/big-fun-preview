@@ -353,8 +353,9 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   #top h1{font-size:clamp(60px,18.5vw,78px);transform-origin:left top}
   #top .sticker{width:84px}
   #top .loc{margin:24px 0 10px;text-shadow:0 0 8px #000,0 0 3px #000}
-  #top .bgimg{top:calc(50svh - 43px - 38vw);bottom:auto;height:102vw;background-size:auto 100%;background-position:48% 0;
-    -webkit-mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent)} /* fades to black at the top and bottom */
+  /* whole photo, nothing cropped, fading to black at the top and bottom */
+  #top .bgimg{top:calc(50svh - 60px - 33.4vw);bottom:auto;height:66.8vw;background-size:100% 100%;background-position:0 0;transform:none;animation:none;
+    -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent)}
   #top .shade{background:none}
   #top .hbtns .btn:not(:hover):not(:focus-visible){background:rgba(7,6,13,.74)}
   #contact .term-body{display:none}#contact .term-win .bar{border-bottom:0}
@@ -739,11 +740,12 @@ const links = [...document.querySelectorAll("[data-go]")];
 const still = /[?&]still/.test(location.search);
 if (still) document.body.classList.add("still");
 let tops = [];
-let swipeOn = false, pixOn = false, pixCells = null, pixLive = false, crazyOn = false, crazyLive = false, scatter = null;
+let swipeOn = false, pixOn = false, pixCells = null, pixLive = false, crazyOn = false, crazyLive = false;
 setInterval(() => { if (crazyOn && crazyLive) crazy(); }, 70); // keep the static fizzing while paused mid-way
 setInterval(() => { if (pixOn && pixLive) pixel(); }, 80); // keep the static crackling while paused mid-way
 const goM = location.search.match(/go=(\d)/);
 const HOLD = 0.45;
+const MHOLD = 0.4; // music page: pause at its bottom, in screen-heights
 const PIXHOLD = 0.6; // merch freezes this many screen-heights of scrolling before the pixel madness starts // how long the first pages pause, in screen-heights of scrolling
 // music + photos: pause when the page arrives, scroll through it, pause again at its bottom
 function topHold(pin) { // only pages taller than the screen need the extra pause at the top
@@ -760,8 +762,7 @@ function topFreeze() {
 }
 function fit() {
   crazyOn = !still && !goM && !matchMedia("(prefers-reduced-motion:reduce)").matches;
-  document.getElementById("game").closest(".pin").dataset.hold = crazyOn ? "1.2" : "0.6";
-  scatter = null;
+  document.getElementById("music").closest(".pin").dataset.hold = crazyOn ? MHOLD + 0.8 : MHOLD;   // normal pause, then the blowout
   // a page taller than the screen scrolls first, then freezes at its bottom
   const nav = document.querySelector("header").offsetHeight;
   panels.forEach(p => { p.style.top = Math.min(nav, innerHeight - p.offsetHeight) + "px"; });
@@ -785,32 +786,33 @@ function fit() {
     else tops.push(y);
     y += el.offsetHeight; });
 }
-// game -> photos: CRT blowout. the game screen dies like an old TV, static + glitch takes over, photos fly in from everywhere
+// music -> game: CRT blowout. the music page dies like an old TV, static + glitch takes over, then the game powers on
 const CZ = ["#22f3ff", "#ff2bd6", "#a6ff2e", "#ff8a1f"];
 let noiseCv = null;
 function crazy() {
-  const cv = document.getElementById("crazy"), gm = document.getElementById("game"), cab = gm.querySelector(".cab"), gw = gm.querySelector(":scope > .wrap");
-  const figs = [...document.querySelectorAll("#photos .photos figure")];
-  if (!crazyOn) { cv.style.display = "none"; cab.style.transform = cab.style.filter = gw.style.opacity = ""; figs.forEach(f => { f.style.translate = f.style.rotate = f.style.scale = f.style.filter = ""; }); crazyLive = false; return; }
-  const H = innerHeight, nav = document.querySelector("header").offsetHeight;
-  const pin = gm.closest(".pin"), stick = Math.min(nav, H - gm.offsetHeight), hold = pin.offsetHeight - gm.offsetHeight;
-  const into = stick - pin.getBoundingClientRect().top;             // how far we've scrolled while the game is frozen
-  const a = Math.min(1, Math.max(0, (into - H * 0.35) / (hold - H * 0.35)));   // first bit of the freeze is for playing
-  const pt = document.getElementById("photos").getBoundingClientRect().top;
-  const b = Math.min(1, Math.max(0, 1 - (pt - nav) / (H - nav)));    // photos coming up
-  const C = v => Math.min(1, Math.max(0, v));
-  // 1) the game screen dies: squash to a line, then to a dot, super bright, shaking
-  if (a > 0) {
+  const cv = document.getElementById("crazy"), mu = document.getElementById("music"), mw = mu.querySelector(":scope > .wrap");
+  const gm = document.getElementById("game"), cab = gm.querySelector(".cab");
+  const clean = () => { mw.style.transform = mw.style.transformOrigin = mw.style.filter = mw.style.opacity = ""; };
+  if (!crazyOn) { cv.style.display = "none"; clean(); cab.style.removeProperty("transform"); cab.style.filter = ""; crazyLive = false; return; }
+  const H = innerHeight, nav = document.querySelector("header").offsetHeight, C = v => Math.min(1, Math.max(0, v));
+  const pin = mu.closest(".pin");
+  const into = Math.min(nav, H - mu.offsetHeight) - pin.getBoundingClientRect().top - H * topHold(pin);   // how far we've scrolled while the music page is frozen at its bottom
+  const a = C((into - H * MHOLD) / (H * (pin.dataset.hold - MHOLD)));
+  let b = C(1 - (gm.closest(".pin").getBoundingClientRect().top - nav) / (H - nav));    // game coming up
+  if (b > 0.995) b = 1;
+  // 1) the music page dies: squash to a line, then to a dot, super bright, shaking
+  if (a > 0 && b < 1) {
     const sy = Math.max(0.004, 1 - C(a / 0.42)), sx = Math.max(0.01, 1 - C((a - 0.42) / 0.16));
     const sh = a < 0.6 ? (Math.random() - 0.5) * 5 * a : 0;
-    cab.style.transform = `translate(${sh}px,${-sh * 0.6}px) scale(${sx},${sy})`;
-    cab.style.filter = `brightness(${1 + a * 2.5}) contrast(${1 + a * 0.5})`;
-    gw.style.opacity = a > 0.6 ? 1 - C((a - 0.6) / 0.25) : "";
-  } else { cab.style.transform = cab.style.filter = gw.style.opacity = ""; }
+    mw.style.transformOrigin = `50% ${(nav + H) / 2 - mu.getBoundingClientRect().top - mw.offsetTop}px`;   // collapse toward the middle of the screen
+    mw.style.transform = `translate(${sh}px,${-sh * 0.6}px) scale(${sx},${sy})`;
+    mw.style.filter = `brightness(${1 + a * 2.5}) contrast(${1 + a * 0.5})`;
+    mw.style.opacity = a > 0.6 ? 1 - C((a - 0.6) / 0.25) : "";
+  } else clean();
   // 2) static, glitch bars, SIGNAL LOST
-  const I = C(a < 0.45 ? 0 : (a - 0.45) / 0.15) * C(1 - b * 1.25);
+  const I = C(a < 0.45 ? 0 : (a - 0.45) / 0.15) * C((0.95 - b) / 0.35);
   const flash = 0.45 * Math.max(0, 1 - Math.abs(a - 0.58) / 0.07);
-  crazyLive = I > 0.01 && I < 0.999 || (a > 0.45 && b < 0.8);
+  crazyLive = a > 0 && b < 1;
   if (I <= 0.01 && flash <= 0) cv.style.display = "none";
   else {
     cv.style.display = "block";
@@ -831,9 +833,9 @@ function crazy() {
       const sz = 4 + Math.random() * 18; g.globalAlpha = Math.random() * 0.6 * I; g.fillStyle = CZ[i % 4];
       g.fillRect(Math.random() * W, Math.random() * H, sz, sz * (Math.random() < 0.5 ? 1 : 0.25));
     }
-    const fs = Math.min(W * 0.08, 120), jx = (Math.random() - 0.5) * 10 * I, jy = (Math.random() - 0.5) * 4;
+    const fs = Math.min(W * (W < 520 ? 0.11 : 0.08), 120), jx = (Math.random() - 0.5) * 10 * I, jy = (Math.random() - 0.5) * 4;
     g.font = `${fs}px Bungee, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
-    const tx = a < 0.85 || b < 0.15 ? "SIGNAL LOST" : "PHOTOS";
+    const tx = a < 0.85 || b < 0.15 ? "SIGNAL LOST" : "THE GAME";
     g.globalAlpha = 0.85 * I; g.fillStyle = "#22f3ff"; g.fillText(tx, W / 2 - 10 + jx, H / 2 + jy);
     g.fillStyle = "#ff2bd6"; g.fillText(tx, W / 2 + 10 - jx, H / 2 - jy);
     g.globalAlpha = I; g.fillStyle = "#f6f1ff"; g.fillText(tx, W / 2 + jx * 0.3, H / 2);
@@ -842,19 +844,15 @@ function crazy() {
       g.globalAlpha = I; g.drawImage(cv, 0, sy * dpr, W * dpr, sh * dpr, (Math.random() - 0.5) * 30, sy, W, sh);
     }
     g.font = `15px "JetBrains Mono", monospace`; g.globalAlpha = 0.9 * I; g.fillStyle = "#a6ff2e";
-    g.fillText(b > 0.05 ? "> feed restored. loading photos_" : "> rerouting feed . . . " + (Math.random() * 99 | 0) + "%", W / 2, H / 2 + fs * 0.75);
+    g.fillText(b > 0.05 ? "> signal found. loading BIG_FUN.EXE_" : "> rerouting feed . . . " + (Math.random() * 99 | 0) + "%", W / 2, H / 2 + fs * 0.75);
     if (flash > 0) { g.globalAlpha = flash; g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); }
     g.globalAlpha = 1;
   }
-  // 3) photos fly in from everywhere, spinning and color-blown, then snap into place
-  if (!scatter) scatter = figs.map(() => ({ x: (Math.random() - 0.5) * 50, y: (Math.random() < 0.5 ? -1 : 1) * (15 + Math.random() * 25), r: (Math.random() - 0.5) * 40, s: 0.75 + Math.random() * 0.5 }));
-  const k = b >= 1 ? 0 : Math.pow(1 - b, 2.2);
-  figs.forEach((f, i) => {
-    const d = scatter[i];
-    if (!k) { f.style.translate = f.style.rotate = f.style.scale = f.style.filter = ""; return; }
-    f.style.translate = `${d.x * k}vw ${d.y * k}vh`; f.style.rotate = `${d.r * k}deg`; f.style.scale = `${1 + (d.s - 1) * k}`;
-    f.style.filter = `hue-rotate(${k * 90}deg) saturate(${1 + k})`;
-  });
+  // 3) the game cabinet powers on: dot, line, full picture
+  if (a > 0 && b < 1) {
+    const on = C((b - 0.55) / 0.4), x = Math.max(0.01, C(on / 0.35)), y = Math.max(0.006, C((on - 0.3) / 0.7));
+    cab.style.setProperty("transform", `scale(${x},${y})`, "important"); cab.style.filter = `brightness(${1 + (1 - on) * 2.5})`;
+  } else { cab.style.removeProperty("transform"); cab.style.filter = ""; }
 }
 // merch -> insta: hacker pixel madness. insta shows up block by block through neon static
 const PIXC = ["#22f3ff", "#ff2bd6", "#a6ff2e", "#ff8a1f", "#f6f1ff"];
