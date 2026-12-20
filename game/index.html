@@ -119,6 +119,7 @@ const sfx = {
 // the beat: a little techno loop that gets faster each level
 const M = { next: 0, step: 0, bpm: 118 };
 function music() {
+  return;   // site copy: no game music, the band's song on the site plays instead (sound effects stay)
   if (!A.ctx || S.mute) { if (A.ctx) M.next = A.ctx.currentTime + 0.1; return; }
   const c = A.ctx, q = 60 / M.bpm / 4;
   if (M.next < c.currentTime - 0.2) M.next = c.currentTime + 0.05;

@@ -543,7 +543,7 @@ html.gated .gate{display:grid}
 <div class="pin" data-hold="0.6"><section class="panel calm" id="game" aria-label="Big Fun game">
   <div class="wrap">
     <div class="cab">
-      <iframe id="gameframe" src="game/index.html?v=slurp1" title="Big Fun: Brain Slurp game" loading="lazy" allow="autoplay"></iframe>
+      <iframe id="gameframe" src="game/index.html?v=slurp2" title="Big Fun: Brain Slurp game" loading="lazy" allow="autoplay"></iframe>
     </div>
   </div>
 </section></div>
@@ -747,6 +747,7 @@ addEventListener("message", e => {
   if (e.source !== gf.contentWindow || !e.data || !e.data.bigfun) return;
   const on = e.data.bigfun === "play" || e.data.bigfun === "ready";
   document.body.classList.toggle("playing", on);
+  if (on && songDone && !otherMusic) replaySong();
 });
 new IntersectionObserver(e => {
   if (gf.contentWindow) gf.contentWindow.postMessage({ bigfun: e[e.length - 1].intersectionRatio < .4 ? "away" : "back" }, "*");
@@ -1008,7 +1009,7 @@ if (YT_ID && document.documentElement.classList.contains("gated")) {   // get th
         onReady: () => { ytReady = true; yt.mute(); yt.seekTo(INTRO_START, true); yt.playVideo(); },
         onStateChange: e => {
           if (!ytPrimed && e.data === 1) { ytPrimed = true; if (!ytWanted) { yt.pauseVideo(); yt.seekTo(INTRO_START, true); return; } }
-          ytPlaying = e.data === 1; if (e.data === 0) pill.hidden = true; else if (ytWanted) setPill();
+          ytPlaying = e.data === 1; if (e.data === 0) songOver(); else if (ytWanted) setPill();
         } } });
   };
   const t = document.createElement("script"); t.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(t);
@@ -1089,11 +1090,22 @@ function playIntroSong() {
 const isPaused = () => usingYT() ? !ytPlaying : song.paused;
 function setPill() { pill.classList.toggle("paused", isPaused()); pill.querySelector("span").textContent = isPaused() ? "play" : "pause"; }
 song.addEventListener("play", setPill); song.addEventListener("pause", setPill);
-song.addEventListener("ended", () => { pill.hidden = true; });
+song.addEventListener("ended", songOver);
+// the song doubles as the game's music: it keeps going during a round, and starts over if it runs out
+let songDone = false, otherMusic = false;
+function replaySong() { songDone = false; pill.hidden = false; if (usingYT()) { yt.seekTo(0, true); yt.unMute(); yt.playVideo(); } else { song.currentTime = 0; song.play().catch(() => { }); } }
+function songOver() { songDone = true; pill.hidden = true; if (document.body.classList.contains("playing")) replaySong(); }
 function pauseIntroSong() { if (usingYT()) yt.pauseVideo(); else song.pause(); }
 pill.addEventListener("click", () => { if (!isPaused()) pauseIntroSong(); else if (usingYT()) { yt.unMute(); yt.playVideo(); } else song.play(); });
-// step aside when someone starts the Bandcamp player or the game
-addEventListener("blur", () => setTimeout(() => { const a = document.activeElement; if (a && a.tagName === "IFRAME" && a.closest && !a.closest("#ytsong")) pauseIntroSong(); }, 0));
+// step aside when someone starts the Bandcamp player (not the game: the song is the game's music)
+let lastFrame = null;
+function checkFrame() {
+  const a = document.activeElement, f = a && a.tagName === "IFRAME" && a !== gf && !a.closest("#ytsong") ? a : null;
+  if (f && f !== lastFrame) { otherMusic = true; pauseIntroSong(); }
+  lastFrame = f;
+}
+addEventListener("blur", () => setTimeout(checkFrame, 0));
+setInterval(checkFrame, 400);   // catches going straight from the game to Bandcamp
 
 // ===== intro gate =====
 (() => {
