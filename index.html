@@ -134,7 +134,7 @@ h2{font:clamp(34px,5vw,54px)/1 var(--big);margin:0}
 #top{justify-content:center;padding-bottom:28px}
 /* the band photo fills the whole first screen, title + buttons on the left, big logo on the right */
 #top{background:#000;overflow:hidden}
-#top .bgimg{position:absolute;top:0;bottom:0;right:0;left:30%;background:url(img/control-room.jpg) center 30%/cover no-repeat;transform:scale(1.04);animation:bgdrift 18s ease-in-out infinite alternate}
+#top .bgimg{position:absolute;top:0;bottom:0;right:0;left:30%;background:url(img/control-room-flat.jpg) 62% 30%/cover no-repeat;transform:scale(1.04);animation:bgdrift 18s ease-in-out infinite alternate}
 @keyframes bgdrift{to{transform:scale(1.1) translate(-1.5%,-1%)}}
 #top .shade{position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000 31%,rgba(0,0,0,.8) 40%,rgba(0,0,0,.35) 52%,rgba(0,0,0,0) 66%),linear-gradient(0deg,rgba(0,0,0,.7),transparent 30%)}
 #top .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);pointer-events:none}
@@ -342,7 +342,7 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
 @media (max-width:520px){
   /* last photo (control room) runs full width, uncropped */
   .photos{grid-template-rows:repeat(5,44vw) auto}
-  .photos figure:last-child{grid-column:1/-1;grid-row:auto;aspect-ratio:1500/1002}
+  .photos figure:last-child{grid-column:1/-1;grid-row:auto;aspect-ratio:1700/1037}
   #insta{justify-content:center;padding:20px 0 64px} /* sits a touch above center so it looks centered */
   .songpill{left:auto;right:12px;bottom:auto;top:12px;width:40px;height:40px;padding:0;gap:0;justify-content:center}
   .songpill b,.songpill span{font-size:0}
@@ -354,7 +354,7 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   #top .sticker{width:clamp(84px,26vw,112px);top:7px}
   #top .loc{margin:24px 0 10px;text-shadow:0 0 8px #000,0 0 3px #000}
   /* nearly the whole photo (a sliver trimmed, mostly off the right), fading to black at the top and bottom */
-  #top .bgimg{top:max(104px,calc(50svh - 54px - 40vw));bottom:auto;height:80vw;background-size:auto 100%;background-position:25% 0;transform:none;animation:none;
+  #top .bgimg{top:max(104px,calc(50svh - 54px - 40vw));bottom:auto;height:80vw;background-size:auto 100%;background-position:55% 0;transform:none;animation:none;
     -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent)}
   #top .shade{background:none}
   #top .hbtns .btn:not(:hover):not(:focus-visible){background:rgba(7,6,13,.74)}
@@ -374,6 +374,24 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   #contact .cform{display:grid;grid-template-columns:1fr 1fr}
   #contact .cform > :nth-child(n+3){grid-column:1/-1}
 }
+/* ===== photo viewer: tap a photo to see it full screen ===== */
+.photos figure{cursor:zoom-in}
+.photos figure:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.view{position:fixed;inset:0;z-index:150;display:grid;place-items:center;background:rgba(5,4,10,.96);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;touch-action:none;overscroll-behavior:contain;cursor:zoom-out}
+.view.open{opacity:1;visibility:visible}
+.view img{max-width:calc(100vw - 24px);max-height:calc(100vh - 150px);max-height:calc(100svh - 150px);border:2px solid var(--c,var(--mg));border-radius:6px;box-shadow:0 0 50px var(--c,var(--mg))}
+.view.open img{animation:viewin .32s cubic-bezier(.2,1.5,.4,1)}
+@keyframes viewin{0%{transform:scale(.6) rotate(-3deg);filter:brightness(3) saturate(2)}100%{transform:none;filter:none}}
+.view button{position:absolute;width:48px;height:48px;display:grid;place-items:center;font:22px/1 var(--big);color:var(--cy);background:rgba(7,6,13,.8);border:2px solid currentColor;border-radius:6px;cursor:pointer;padding:0}
+.view button:focus-visible{background:var(--cy);color:var(--bg);outline:0}
+@media (hover:hover){.view button:hover{background:var(--cy);color:var(--bg)}.view .vx:hover{background:var(--mg)}}
+.view .vx{top:14px;right:14px;color:var(--mg)}.view .vx:focus-visible{background:var(--mg)}
+.view .vp{bottom:16px;left:calc(50% - 84px)}.view .vn{bottom:16px;right:calc(50% - 84px)}
+.view .vc{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font:13px var(--mono);color:var(--dim)}
+/* neon juice splat on every click */
+.juice{position:fixed;inset:0;width:100%;height:100%;z-index:300;pointer-events:none;display:none}
+@media (prefers-reduced-motion:reduce){.view.open img{animation:none}}
+
 /* ===== intro gate: tap the logo to enter ===== */
 html.gated{overflow:hidden}
 html.gated main,html.gated header{opacity:0;transform:scale(.86)}
@@ -522,7 +540,7 @@ html.gated .gate{display:grid}
       <figure class="pop" style="--d:2"><img src="img/live-keys-stars.jpg" alt="Big Fun live, keys" loading="lazy"></figure>
       <figure class="tall pop" style="--d:3"><img src="img/live-outdoor.jpg" alt="Big Fun live outdoors" loading="lazy"></figure>
       <figure class="tall pop" style="--d:4"><img src="img/live-collage.jpg" alt="Big Fun live, drums, bass and keys" loading="lazy"></figure>
-      <figure class="tall pop" style="--d:5"><img src="img/control-room.jpg" alt="Big Fun at the controls" loading="lazy" style="object-position:55% 50%"></figure>
+      <figure class="tall pop" style="--d:5"><img src="img/control-room-flat.jpg" alt="Big Fun at the controls" loading="lazy" style="object-position:62% 50%"></figure>
     </div>
   </div>
 </section></div>
@@ -1065,6 +1083,83 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
   document.getElementById("gbtn").addEventListener("click", enter);
   addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") enter(); });
   document.getElementById("gbtn").focus({ preventScroll: true });
+})();
+</script>
+
+<div class="view" id="view" role="dialog" aria-modal="true" aria-label="Photo" aria-hidden="true">
+  <img alt="">
+  <button class="vx" type="button" aria-label="Close photo">X</button>
+  <button class="vp" type="button" aria-label="Previous photo">&lt;</button><span class="vc"></span><button class="vn" type="button" aria-label="Next photo">&gt;</button>
+</div>
+<canvas class="juice" id="juice" aria-hidden="true"></canvas>
+<script>
+// ===== photo viewer =====
+(() => {
+  const v = document.getElementById("view"), im = v.querySelector("img"), n = v.querySelector(".vc"), figs = [...document.querySelectorAll("#photos .photos figure")];
+  const COL = ["#ff2bd6", "#22f3ff", "#a6ff2e", "#ff8a1f"];
+  let at = 0, sx = null, swiped = false;
+  const isOpen = () => v.classList.contains("open");
+  const show = i => {
+    at = (i + figs.length) % figs.length; const src = figs[at].querySelector("img");
+    im.src = src.currentSrc || src.src; im.alt = src.alt; v.style.setProperty("--c", COL[at % 4]); n.textContent = `${at + 1}/${figs.length}`;
+    im.style.animation = "none"; im.offsetWidth; im.style.animation = "";   // replay the pop
+  };
+  const open = i => { show(i); v.classList.add("open"); v.setAttribute("aria-hidden", "false"); v.querySelector(".vx").focus({ preventScroll: true }); };
+  const close = () => { v.classList.remove("open"); v.setAttribute("aria-hidden", "true"); figs[at].focus({ preventScroll: true }); figs[at].blur(); };
+  figs.forEach((f, i) => {
+    f.tabIndex = 0; f.setAttribute("role", "button"); f.setAttribute("aria-label", "Open photo: " + f.querySelector("img").alt);
+    f.addEventListener("click", () => open(i));
+    f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
+  });
+  v.addEventListener("click", e => {
+    if (swiped) { swiped = false; return; }
+    if (e.target.closest(".vn")) show(at + 1); else if (e.target.closest(".vp")) show(at - 1); else close();
+  });
+  addEventListener("keydown", e => {
+    if (!isOpen()) return;
+    if (e.key === "Escape") close(); else if (e.key === "ArrowRight") show(at + 1); else if (e.key === "ArrowLeft") show(at - 1);
+    else if (e.key === "Tab") { const b = [...v.querySelectorAll("button")], k = b.indexOf(document.activeElement); e.preventDefault(); b[(k + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); }
+    else if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.key)) e.preventDefault();
+  });
+  // the page behind stays put
+  v.addEventListener("wheel", e => e.preventDefault(), { passive: false });
+  v.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
+  v.addEventListener("touchstart", e => { sx = e.touches[0].clientX; swiped = false; }, { passive: true });
+  v.addEventListener("touchend", e => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 45) { swiped = true; show(at + (d < 0 ? 1 : -1)); setTimeout(() => swiped = false, 350); } });
+})();
+// ===== neon juice: every click bursts, splats and drips =====
+(() => {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const cv = document.getElementById("juice"), g = cv.getContext("2d"), COL = ["#22f3ff", "#ff2bd6", "#a6ff2e", "#ff8a1f"];
+  let P = [], run = false, last = 0;
+  const R = (a, b) => a + Math.random() * (b - a);
+  function burst(x, y) {
+    const c1 = COL[Math.random() * 4 | 0], c2 = COL[Math.random() * 4 | 0], pick = () => Math.random() < .5 ? c1 : Math.random() < .7 ? c2 : COL[Math.random() * 4 | 0];
+    P.push({ k: "ring", x, y, c: c1, t: 0, life: .35 });
+    for (let i = 0; i < 9; i++) { const a = R(0, 6.28), d = R(0, 16); P.push({ k: "blob", x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, r: R(7, 17), c: pick(), t: 0, life: R(.45, .8) }); }
+    for (let i = 0; i < 34; i++) { const a = R(0, 6.28), v = R(120, 760); P.push({ k: "drop", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 130, r: R(2, 7.5), c: pick(), t: 0, life: R(.5, 1.05) }); }
+    for (let i = 0; i < 5; i++) P.push({ k: "drip", x: x + R(-22, 22), y: y + R(-4, 12), v: R(60, 190), len: 0, r: R(2, 4.5), c: pick(), t: 0, life: R(.8, 1.3) });
+    if (P.length > 420) P.splice(0, P.length - 420);
+    if (!run) { run = true; last = performance.now(); cv.style.display = "block"; size(); requestAnimationFrame(tick); }
+  }
+  function size() { const d = Math.min(2, devicePixelRatio || 1), w = Math.round(innerWidth * d), h = Math.round(innerHeight * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } g.setTransform(d, 0, 0, d, 0, 0); }
+  const dot = (x, y, r) => { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, 6.29); g.fill(); };
+  function tick(now) {
+    const dt = Math.min(.04, (now - last) / 1000); last = now; size(); g.clearRect(0, 0, innerWidth, innerHeight); g.lineCap = "round";
+    P = P.filter(p => (p.t += dt) < p.life);
+    for (const p of P) {
+      const q = p.t / p.life, f = q < .6 ? 1 : 1 - (q - .6) / .4; g.fillStyle = g.strokeStyle = p.c;
+      if (p.k === "ring") { g.globalAlpha = 1 - q; g.lineWidth = 8 * (1 - q) + 1; g.beginPath(); g.arc(p.x, p.y, 10 + 80 * Math.sqrt(q), 0, 6.29); g.stroke(); }
+      else if (p.k === "blob") { const r = p.r * Math.min(1, q * 7) * (1 - q * .3); g.globalAlpha = .2 * f; dot(p.x, p.y, r * 2); g.globalAlpha = f; dot(p.x, p.y, r); g.globalAlpha = .7 * f; g.fillStyle = "#fff"; dot(p.x - r * .3, p.y - r * .35, r * .2); }
+      else if (p.k === "drop") {
+        p.vx *= 1 - 2.6 * dt; p.vy = p.vy * (1 - 1.6 * dt) + 1150 * dt; p.x += p.vx * dt; p.y += p.vy * dt; const r = p.r * (1 - q * .5);
+        g.globalAlpha = .18 * f; dot(p.x, p.y, r * 2.4); g.globalAlpha = f; g.lineWidth = r * 1.5; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * .028, p.y - p.vy * .028); g.stroke(); dot(p.x, p.y, r);
+      } else { p.len += p.v * dt * (1 - q * .7); g.globalAlpha = f; g.lineWidth = p.r; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x, p.y + p.len); g.stroke(); dot(p.x, p.y + p.len, p.r * 1.25); }
+    }
+    g.globalAlpha = 1;
+    if (P.length) requestAnimationFrame(tick); else { run = false; cv.style.display = "none"; }
+  }
+  addEventListener("click", e => { if (e.clientX || e.clientY) burst(e.clientX, e.clientY); }, true);   // keyboard "clicks" have no position, so no splat
 })();
 </script>
 </body>
