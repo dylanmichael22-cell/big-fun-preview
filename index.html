@@ -134,7 +134,7 @@ h2{font:clamp(34px,5vw,54px)/1 var(--big);margin:0}
 #top{justify-content:center;padding-bottom:28px}
 /* the band photo fills the whole first screen, title + buttons on the left, big logo on the right */
 #top{background:#000;overflow:hidden}
-#top .bgimg{position:absolute;top:0;bottom:0;right:0;left:30%;background:url(img/control-room-flat.jpg) 62% 30%/cover no-repeat;transform:scale(1.04);animation:bgdrift 18s ease-in-out infinite alternate}
+#top .bgimg{position:absolute;top:0;bottom:0;right:0;left:30%;background:url(img/control-room.jpg) center 30%/cover no-repeat;transform:scale(1.04);animation:bgdrift 18s ease-in-out infinite alternate}
 @keyframes bgdrift{to{transform:scale(1.1) translate(-1.5%,-1%)}}
 #top .shade{position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000 31%,rgba(0,0,0,.8) 40%,rgba(0,0,0,.35) 52%,rgba(0,0,0,0) 66%),linear-gradient(0deg,rgba(0,0,0,.7),transparent 30%)}
 #top .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);pointer-events:none}
@@ -342,7 +342,7 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
 @media (max-width:520px){
   /* last photo (control room) runs full width, uncropped */
   .photos{grid-template-rows:repeat(5,44vw) auto}
-  .photos figure:last-child{grid-column:1/-1;grid-row:auto;aspect-ratio:1700/1037}
+  .photos figure:last-child{grid-column:1/-1;grid-row:auto;aspect-ratio:1500/1002}
   #insta{justify-content:center;padding:20px 0 64px} /* sits a touch above center so it looks centered */
   .songpill{left:auto;right:12px;bottom:auto;top:12px;width:40px;height:40px;padding:0;gap:0;justify-content:center}
   .songpill b,.songpill span{font-size:0}
@@ -354,7 +354,7 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   #top .sticker{width:clamp(84px,26vw,112px);top:7px}
   #top .loc{margin:24px 0 10px;text-shadow:0 0 8px #000,0 0 3px #000}
   /* nearly the whole photo (a sliver trimmed, mostly off the right), fading to black at the top and bottom */
-  #top .bgimg{top:max(104px,calc(50svh - 54px - 40vw));bottom:auto;height:80vw;background-size:auto 100%;background-position:55% 0;transform:none;animation:none;
+  #top .bgimg{top:max(104px,calc(50svh - 54px - 40vw));bottom:auto;height:80vw;background-size:auto 100%;background-position:60% 0;transform:none;animation:none;
     -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent)}
   #top .shade{background:none}
   #top .hbtns .btn:not(:hover):not(:focus-visible){background:rgba(7,6,13,.74)}
@@ -540,7 +540,7 @@ html.gated .gate{display:grid}
       <figure class="pop" style="--d:2"><img src="img/live-keys-stars.jpg" alt="Big Fun live, keys" loading="lazy"></figure>
       <figure class="tall pop" style="--d:3"><img src="img/live-outdoor.jpg" alt="Big Fun live outdoors" loading="lazy"></figure>
       <figure class="tall pop" style="--d:4"><img src="img/live-collage.jpg" alt="Big Fun live, drums, bass and keys" loading="lazy"></figure>
-      <figure class="tall pop" style="--d:5"><img src="img/control-room-flat.jpg" alt="Big Fun at the controls" loading="lazy" style="object-position:62% 50%"></figure>
+      <figure class="tall pop" style="--d:5"><img src="img/control-room.jpg" alt="Big Fun at the controls" loading="lazy" style="object-position:55% 50%"></figure>
     </div>
   </div>
 </section></div>
