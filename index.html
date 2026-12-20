@@ -1154,9 +1154,9 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
   function burst(x, y) {
     const c1 = COL[Math.random() * 4 | 0], c2 = COL[Math.random() * 4 | 0], pick = () => Math.random() < .5 ? c1 : Math.random() < .7 ? c2 : COL[Math.random() * 4 | 0];
     P.push({ k: "ring", x, y, c: c1, t: 0, life: .35 });
-    for (let i = 0; i < 4; i++) { const a = R(0, 6.28), d = R(0, 10); P.push({ k: "blob", x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, r: R(5, 11), c: pick(), t: 0, life: R(.45, .8) }); }
-    for (let i = 0; i < 13; i++) { const a = R(0, 6.28), v = R(100, 520); P.push({ k: "drop", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 130, r: R(2, 7.5), c: pick(), t: 0, life: R(.5, 1.05) }); }
-    for (let i = 0; i < 2; i++) P.push({ k: "drip", x: x + R(-22, 22), y: y + R(-4, 12), v: R(60, 190), len: 0, r: R(2, 4.5), c: pick(), t: 0, life: R(.8, 1.3) });
+    for (let i = 0; i < 3; i++) { const a = R(0, 6.28), d = R(0, 8); P.push({ k: "blob", x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, r: R(4, 9), c: pick(), t: 0, life: R(.45, .8) }); }
+    for (let i = 0; i < 8; i++) { const a = R(0, 6.28), v = R(90, 420); P.push({ k: "drop", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 130, r: R(1.8, 6), c: pick(), t: 0, life: R(.5, 1.05) }); }
+    for (let i = 0; i < 1; i++) P.push({ k: "drip", x: x + R(-22, 22), y: y + R(-4, 12), v: R(60, 190), len: 0, r: R(2, 4.5), c: pick(), t: 0, life: R(.8, 1.3) });
     if (P.length > 420) P.splice(0, P.length - 420);
     if (!run) { run = true; last = performance.now(); cv.style.display = "block"; size(); requestAnimationFrame(tick); }
   }
@@ -1167,7 +1167,7 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
     P = P.filter(p => (p.t += dt) < p.life);
     for (const p of P) {
       const q = p.t / p.life, f = q < .6 ? 1 : 1 - (q - .6) / .4; g.fillStyle = g.strokeStyle = p.c;
-      if (p.k === "ring") { g.globalAlpha = 1 - q; g.lineWidth = 8 * (1 - q) + 1; g.beginPath(); g.arc(p.x, p.y, 6 + 46 * Math.sqrt(q), 0, 6.29); g.stroke(); }
+      if (p.k === "ring") { g.globalAlpha = 1 - q; g.lineWidth = 8 * (1 - q) + 1; g.beginPath(); g.arc(p.x, p.y, 6 + 36 * Math.sqrt(q), 0, 6.29); g.stroke(); }
       else if (p.k === "blob") { const r = p.r * Math.min(1, q * 7) * (1 - q * .3); g.globalAlpha = .2 * f; dot(p.x, p.y, r * 2); g.globalAlpha = f; dot(p.x, p.y, r); g.globalAlpha = .7 * f; g.fillStyle = "#fff"; dot(p.x - r * .3, p.y - r * .35, r * .2); }
       else if (p.k === "drop") {
         p.vx *= 1 - 2.6 * dt; p.vy = p.vy * (1 - 1.6 * dt) + 1150 * dt; p.x += p.vx * dt; p.y += p.vy * dt; const r = p.r * (1 - q * .5);
