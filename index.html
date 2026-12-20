@@ -268,7 +268,7 @@ h1 i{font-style:normal;display:inline-block;opacity:0;animation:flick .5s steps(
 /* ---------- shows + footer ---------- */
 .shows{background:var(--panel);border:1px dashed var(--line);border-radius:6px;padding:40px;text-align:center;color:var(--dim)}
 .shows p{margin:0 0 20px;font-size:18px}
-footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--dim);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--dim);display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center}
 footer .links{display:flex;gap:10px;flex-wrap:wrap}
 footer .links a{display:grid;place-items:center;width:44px;height:44px;border:2px solid currentColor;border-radius:6px;transition:transform .15s}
 footer .links svg{width:22px;height:22px;display:block}
@@ -300,7 +300,7 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   /* no menu bar on phones: every page gets a neon button on the top page instead */
   :root{--nav:0px}
   header{display:none}
-  .homebtn{display:block;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:54px;height:54px;border-radius:50%;overflow:hidden;border:2px solid var(--mg);box-shadow:0 0 18px rgba(255,43,214,.6);opacity:0;visibility:hidden;transform:scale(.4);transition:opacity .25s,transform .25s,visibility .25s}
+  .homebtn{display:block;position:fixed;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid var(--mg);box-shadow:0 0 18px rgba(255,43,214,.6);opacity:0;visibility:hidden;transform:scale(.4);transition:opacity .25s,transform .25s,visibility .25s}
   .homebtn.show{opacity:1;visibility:visible;transform:none}
   .homebtn img{display:block;width:100%;height:100%;object-fit:cover;animation:igspin 8s linear infinite}
   .btns .btn{padding:10px 14px;font-size:13px}
@@ -364,7 +364,8 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   #contact .topics i{flex:1;text-align:center;font-size:12px;padding:7px 4px;white-space:nowrap}
   #contact .send{width:100%}
   #contact .tx{margin:0}#contact .tx:empty{display:none}
-  #contact footer{flex-direction:column-reverse;align-items:flex-start;font-size:12px;padding-top:12px}
+  #contact footer{display:flex;flex-direction:column-reverse;align-items:center;font-size:12px;padding-top:12px}
+  footer .links{gap:8px;flex-wrap:nowrap}footer .links a{width:40px;height:40px}
 }
 @media (max-width:520px) and (max-height:640px){ /* small iPhones: name + email side by side */
   #contact .cform{display:grid;grid-template-columns:1fr 1fr}
