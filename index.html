@@ -340,6 +340,9 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   #contact footer{margin-top:10px;gap:8px}}
 /* contact on phones: everything on one frozen screen */
 @media (max-width:520px){
+  /* last photo (control room) runs full width, uncropped */
+  .photos{grid-template-rows:repeat(5,44vw) auto}
+  .photos figure:last-child{grid-column:1/-1;grid-row:auto;aspect-ratio:1500/1002}
   #insta{justify-content:center;padding:20px 0 64px} /* sits a touch above center so it looks centered */
   .songpill{left:auto;right:12px;bottom:auto;top:12px;width:40px;height:40px;padding:0;gap:0;justify-content:center}
   .songpill b,.songpill span{font-size:0}
