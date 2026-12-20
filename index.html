@@ -256,7 +256,13 @@ h1 i{font-style:normal;display:inline-block;opacity:0;animation:flick .5s steps(
 .chan{display:grid;gap:8px;margin:12px 0 14px}
 .chan button{all:unset;cursor:pointer;padding:10px 14px;border:1px solid var(--line);border-radius:4px;font:14px var(--mono);color:var(--ink);transition:border-color .15s,background .15s,transform .15s}
 .chan button b{margin-right:10px}
-.chan button:hover,.chan button.on{border-color:var(--cy);background:rgba(34,243,255,.08);transform:translateX(6px)}
+.chan button:hover,.chan button.on{background:rgba(34,243,255,.08);transform:translateX(6px)}
+/* 1-4 boxes glow in their number's color on hover */
+.chan button{--c:var(--mg);transition:border-color .2s,background .2s,transform .15s,box-shadow .2s}
+.chan button:nth-child(2){--c:var(--cy)}
+.chan button:nth-child(3){--c:var(--or)}
+.chan button:nth-child(4){--c:var(--gr)}
+.chan button:hover,.chan button:focus-visible{border-color:var(--c)!important;background:color-mix(in srgb,var(--c) 10%,transparent);box-shadow:0 0 8px color-mix(in srgb,var(--c) 70%,transparent),0 0 24px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 14px -4px color-mix(in srgb,var(--c) 60%,transparent)}
 .dm{margin-top:auto;text-decoration:none;color:var(--dim);font-size:13px}
 .dm:hover{color:var(--ink)}
 .cform{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:11px}
