@@ -212,7 +212,7 @@ h1 i{font-style:normal;display:inline-block;opacity:0;animation:flick .5s steps(
 .rel.on img{border-color:var(--cy);box-shadow:0 0 16px rgba(34,243,255,.5)}
 
 /* ---------- game ---------- */
-.cab{width:min(100%, calc((100vh - var(--nav) - 230px) * 16 / 9 * .88));margin:0 auto;border:2px solid var(--gr);border-radius:8px;overflow:hidden;box-shadow:0 0 60px rgba(255,221,0,.18);background:#000}
+.cab{width:min(100%, calc((100vh - var(--nav) - 150px) * 16 / 9 * .88));margin:0 auto;border:2px solid var(--gr);border-radius:8px;overflow:hidden;box-shadow:0 0 60px rgba(255,221,0,.18);background:#000}
 .cab .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12px;color:var(--dim)}
 .cab .bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .cab .bar b{color:var(--gr);font-weight:700;margin-left:6px}
@@ -327,6 +327,33 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   .rv,.pop,h1 i{opacity:1!important;transform:none!important;animation:none!important}
   .panel::after,h2.gl,#top .bgimg,.sticker,.sticker img,.cursor,.homebtn img{animation:none!important}
 }
+
+/* ===== phone toys around the game: swat the fly (above), slurp the brains (below) ===== */
+.flyzone,.brains{display:none}
+@media (max-width:520px){
+  #game{padding:14px 0 16px}
+  #game > .wrap{flex:1;display:flex;flex-direction:column;gap:12px}
+  #game .cab{flex:none}
+  #game #fs{white-space:nowrap;font-size:11px;padding:7px 10px}
+  #game .hint{display:none} /* keyboard tips, no use on a phone */
+  .flyzone,.brains{flex:1 1 0;min-height:110px;display:flex;flex-direction:column;position:relative;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  .toy{display:flex;align-items:baseline;gap:12px;margin:0;font:12px var(--mono);color:var(--dim)}
+  .toy b{font:400 15px var(--big);color:var(--cy)}
+  .brains .toy b{color:var(--gr)}
+  .fly{all:unset;position:absolute;left:0;top:0;width:60px;height:60px;cursor:pointer;transform:translate(130px,60px);transition:transform .8s cubic-bezier(.4,0,.3,1)}
+  .fly svg{display:block;width:100%;height:100%;transform:rotate(var(--a,0deg));transition:transform .3s}
+  .fly .wings{animation:flap .09s steps(2) infinite;transform-origin:32px 27px}
+  .fly.hit svg{transform:rotate(180deg) scale(1.15,.35);transition:transform .08s}
+  .fly.hit .wings{animation:none}
+  .fly:focus-visible,.bgrid button:focus-visible{outline:2px solid var(--cy);outline-offset:2px;border-radius:8px}
+  .bgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;place-items:center;padding-right:52px} /* leaves room for the spinning logo */
+  .bgrid button{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;height:100%;touch-action:manipulation}
+  .bgrid svg{width:min(52px,13vw);height:auto;max-height:100%;transition:transform .2s,opacity .2s;animation:wob 1.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.37s)}
+  .bgrid button.gone svg{animation:none;transform:scale(.1,1.6) translateY(-30px);opacity:0}
+}
+@keyframes flap{50%{transform:scaleY(.45)}}
+@keyframes wob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.fly,.fly .wings,.bgrid svg{animation:none!important;transition:none!important}}
 
 /* ===== insta ===== */
 .ig{display:grid;grid-template-columns:minmax(0,300px) auto;gap:48px;justify-content:center;align-items:center}
@@ -529,15 +556,21 @@ html.gated .gate{display:grid}
   </div>
 </section></div>
 
-<div class="pin" data-hold="0.6"><section class="panel calm" id="game">
+<div class="pin" data-hold="0.6"><section class="panel calm" id="game" aria-label="Big Fun game">
   <div class="wrap">
-    <div class="head"><h2 class="gl c-cy">THE GAME</h2><span class="tag rv">work in progress · play it right here</span></div>
+    <div class="flyzone" id="flyzone"><p class="toy"><b>SWAT THE FLY</b><span id="swats">0 swatted</span></p>
+      <button class="fly" id="fly" type="button" aria-label="Swat the fly"><svg viewBox="0 0 64 64" aria-hidden="true">
+        <g class="wings" fill="#22f3ff" fill-opacity=".35" stroke="#22f3ff" stroke-width="2"><ellipse cx="15" cy="27" rx="14" ry="8" transform="rotate(24 15 27)"/><ellipse cx="49" cy="27" rx="14" ry="8" transform="rotate(-24 49 27)"/></g>
+        <path d="M22 40l-9 6M22 46l-7 9M42 40l9 6M42 46l7 9" stroke="#ffa41f" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="32" cy="41" rx="11" ry="15" fill="#111215" stroke="#ffdd00" stroke-width="2.5"/><path d="M22 39h20M22 46h20" stroke="#ffdd00" stroke-width="2.5"/>
+        <circle cx="25" cy="20" r="8.5" fill="#ff2626"/><circle cx="39" cy="20" r="8.5" fill="#ff2626"/><circle cx="27" cy="18" r="2.5" fill="#fff"/><circle cx="41" cy="18" r="2.5" fill="#fff"/></svg></button></div>
     <div class="cab pop" style="--d:1">
       <div class="bar"><i style="background:var(--mg)"></i><i style="background:var(--or)"></i><i style="background:var(--gr)"></i><b>BIG_FUN.EXE</b><span>beta</span>
         <button class="btn sm gr" id="fs" type="button">Full screen</button></div>
       <iframe id="gameframe" src="game/index.html" title="Big Fun game" loading="lazy" allow="fullscreen; autoplay"></iframe>
     </div>
     <div class="hint rv" style="--d:3"><span><b>mouse / WASD</b> fly</span><span><b>click / space</b> dash-bite</span><span><b>E</b> power</span><span><b>M</b> music on/off</span></div>
+    <div class="brains" id="brains"><p class="toy"><b>SLURP THE BRAINS</b><span id="slurps">0 slurped</span></p><div class="bgrid"></div></div>
   </div>
 </section></div>
 
@@ -739,6 +772,43 @@ const gf = $("gameframe"), fsb = $("fs");
 const canFS = gf.requestFullscreen || gf.webkitRequestFullscreen;
 fsb.onclick = () => { if (canFS) { (gf.requestFullscreen || gf.webkitRequestFullscreen).call(gf); gf.contentWindow && gf.focus(); } else location.href = "game/index.html"; };   // iPhone has no full screen: open the game on its own page
 
+// ===== phone toys: swat the fly, slurp the brains =====
+(() => {
+  const zone = $("flyzone"), fly = $("fly"), grid = document.querySelector(".bgrid"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let x = 130, y = 60, swats = 0, slurps = 0, down = false, seen = false;
+  const buzz = () => {
+    if (!zone.offsetWidth || down) return;
+    const nx = Math.random() * (zone.offsetWidth - 60), ny = 26 + Math.random() * Math.max(0, zone.offsetHeight - 86);
+    fly.style.setProperty("--a", Math.max(-50, Math.min(50, (nx - x) / 3)) + "deg");
+    x = nx; y = ny; fly.style.transform = `translate(${x}px,${y}px)`;
+  };
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(zone);
+  setInterval(() => { if (seen && !calm) buzz(); }, 1000);
+  zone.addEventListener("click", e => {          // a near miss counts: the fly is quick and thumbs are big
+    const r = fly.getBoundingClientRect(), near = Math.hypot(e.clientX - r.left - 30, e.clientY - r.top - 30) < 48;
+    if (down || !(near || fly.contains(e.target))) return;
+    const z = zone.getBoundingClientRect();
+    down = true; x = r.left - z.left; y = r.top - z.top;
+    fly.style.transition = "none"; fly.style.transform = `translate(${x}px,${y}px)`; fly.classList.add("hit");
+    $("swats").textContent = ++swats + " swatted" + (swats % 10 ? "" : " · ABSOLUTE MANIAC!");
+    setTimeout(() => { down = false; fly.style.transition = ""; fly.classList.remove("hit"); buzz(); }, 650);
+  });
+  const C = ["#ff2626", "#ffa41f", "#ffdd00", "#22f3ff"];
+  for (let i = 0; i < 8; i++) {
+    const b = document.createElement("button"), c = C[(i + (i > 3 ? 2 : 0)) % 4];
+    b.type = "button"; b.style.setProperty("--i", i); b.setAttribute("aria-label", "Slurp a brain");
+    b.innerHTML = `<svg viewBox="0 0 64 52" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="${c}" fill-opacity=".2" d="M32 8C27 1 16 2 14 10 5 10 1 19 6 25 1 32 6 42 15 41 18 50 29 50 32 43 35 50 46 50 49 41 58 42 63 32 58 25 63 19 59 10 50 10 48 2 37 1 32 8Z"/><path d="M32 8V43M14 10c0 5 4 7 8 6M6 25c5-2 10 0 11 4M15 41c0-5 4-7 8-6M50 10c0 5-4 7-8 6M58 25c-5-2-10 0-11 4M49 41c0-5-4-7-8-6"/></svg>`;
+    b.onclick = () => {
+      if (b.classList.contains("gone")) return;
+      b.classList.add("gone"); slurps++;
+      const all = !grid.querySelector("button:not(.gone)");
+      $("slurps").textContent = slurps + " slurped" + (all ? " · BRAIN FRENZY!" : "");
+      if (all) setTimeout(() => grid.querySelectorAll("button").forEach((q, k) => setTimeout(() => q.classList.remove("gone"), k * 70)), 700);
+    };
+    grid.appendChild(b);
+  }
+})();
+
 // ===== contact form =====
 // Put the band's email between the quotes and messages go straight to it.
 // Left empty, the form hands off to their current contact page on bigxfun.com.
@@ -870,7 +940,7 @@ function crazy() {
     }
     const fs = Math.min(W * (W < 520 ? 0.11 : 0.08), 120), jx = (Math.random() - 0.5) * 10 * I, jy = (Math.random() - 0.5) * 4;
     g.font = `${fs}px Bungee, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
-    const tx = a < 0.85 || b < 0.15 ? "SIGNAL LOST" : "THE GAME";
+    const tx = a < 0.85 || b < 0.15 ? "SIGNAL LOST" : "SIGNAL FOUND";
     g.globalAlpha = 0.85 * I; g.fillStyle = "#22f3ff"; g.fillText(tx, W / 2 - 10 + jx, H / 2 + jy);
     g.fillStyle = "#ff2626"; g.fillText(tx, W / 2 + 10 - jx, H / 2 - jy);
     g.globalAlpha = I; g.fillStyle = "#ffffff"; g.fillText(tx, W / 2 + jx * 0.3, H / 2);
@@ -879,7 +949,7 @@ function crazy() {
       g.globalAlpha = I; g.drawImage(cv, 0, sy * dpr, W * dpr, sh * dpr, (Math.random() - 0.5) * 30, sy, W, sh);
     }
     g.font = `15px "JetBrains Mono", monospace`; g.globalAlpha = 0.9 * I; g.fillStyle = "#ffdd00";
-    g.fillText(b > 0.05 ? "> signal found. loading BIG_FUN.EXE_" : "> rerouting feed . . . " + (Math.random() * 99 | 0) + "%", W / 2, H / 2 + fs * 0.75);
+    g.fillText(b > 0.05 ? "> loading BIG_FUN.EXE_" : "> rerouting feed . . . " + (Math.random() * 99 | 0) + "%", W / 2, H / 2 + fs * 0.75);
     if (flash > 0) { g.globalAlpha = flash; g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); }
     g.globalAlpha = 1;
   }
