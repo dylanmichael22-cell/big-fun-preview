@@ -353,8 +353,9 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   #top h1{font-size:clamp(60px,18.5vw,78px);transform-origin:left top}
   #top .sticker{width:84px}
   #top .loc{margin:24px 0 10px;text-shadow:0 0 8px #000,0 0 3px #000}
-  #top .bgimg{top:84px;background-position:73% 0}
-  #top .shade{background:linear-gradient(180deg,#000 84px,rgba(0,0,0,.35) 150px,transparent 200px),linear-gradient(0deg,rgba(0,0,0,.85) 0,rgba(0,0,0,.45) 230px,transparent 320px)}
+  #top .bgimg{top:calc(50svh - 43px - 38vw);bottom:auto;height:102vw;background-size:auto 100%;background-position:48% 0;
+    -webkit-mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent)} /* fades to black at the top and bottom */
+  #top .shade{background:none}
   #top .hbtns .btn:not(:hover):not(:focus-visible){background:rgba(7,6,13,.74)}
   #contact .term-body{display:none}#contact .term-win .bar{border-bottom:0}
   #contact .cform input,#contact .cform textarea{font-size:16px;width:100%;min-width:0} /* 16px stops iPhone zooming in when you tap a box */
