@@ -16,7 +16,7 @@
 :root{
   --bg:#070708; --panel:#111215; --line:#2a2d32;
   /* logo colors: neon blue (cy), red (mg), boot yellow (gr), plus orange (or) */
-  --cy:#22f3ff; --mg:#ff2626; --gr:#ffdd00; --or:#ff9500;
+  --cy:#22f3ff; --mg:#ff2626; --gr:#ffdd00; --or:#ff9321;
   --ink:#ffffff; --dim:#a2a8ad;
   --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
   --big:"Bungee", Impact, sans-serif;
@@ -33,7 +33,7 @@ img{display:block;max-width:100%}
 header{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav);background:rgba(7,7,8,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 header .wrap{display:flex;align-items:center;gap:20px;height:100%}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:20px var(--big);color:var(--ink)}
-.brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--mg),0 0 0 4.5px var(--gr)}
+.brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1.5px var(--bg),0 0 0 2.5px var(--mg),0 0 0 3.5px var(--gr)}
 nav{margin-left:auto;display:flex;gap:2px}
 nav a{text-decoration:none;font-size:14px;padding:6px 10px;color:var(--dim);border-radius:4px;position:relative}
 nav a::before{content:"/";color:var(--mg);margin-right:2px}
@@ -85,7 +85,7 @@ main{padding-top:var(--nav)}
 .pop{opacity:0;transform:scale(.85)}
 .in .pop{animation:pop .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d,0) * 70ms + 250ms)}
 @keyframes pop{0%{opacity:0;transform:scale(.85) rotate(-2deg)}100%{opacity:1;transform:none}}
-.in h2.gl{animation:glitch .9s steps(2) .1s both}
+.in h2.gl{animation:glitch .9s steps(2) .1s backwards} /* backwards, not both: the title glow comes back when it ends */
 @keyframes glitch{
   0%{opacity:0;clip-path:inset(0 0 100% 0)}
   15%{opacity:1;clip-path:inset(0 0 60% 0);transform:translateX(-6px);text-shadow:4px 0 var(--mg),-4px 0 var(--cy)}
@@ -125,9 +125,12 @@ h2{font:clamp(34px,5vw,54px)/1 var(--big);margin:0}
 :root{--g1:55%;--g2:38%}
 .btn,footer .links a{box-shadow:0 0 5px color-mix(in srgb,currentColor var(--g1),transparent),0 0 16px -2px color-mix(in srgb,currentColor var(--g2),transparent),inset 0 0 10px -4px color-mix(in srgb,currentColor var(--g1),transparent)}
 .btn.hot{box-shadow:0 0 5px color-mix(in srgb,var(--mg) var(--g1),transparent),0 0 18px -2px color-mix(in srgb,var(--mg) var(--g2),transparent)}
-h2.gl{text-shadow:0 0 14px color-mix(in srgb,currentColor 45%,transparent)}
-.cform input,.cform textarea,.topics i,.chan button{border-color:rgba(255,221,0,.5)!important;box-shadow:0 0 8px rgba(255,221,0,.2)}
-.cform input:focus,.cform textarea:focus{border-color:var(--gr)!important;box-shadow:0 0 14px rgba(255,221,0,.45)}
+/* neon orange: bright tube, hotter orange glow */
+.btn.or,footer .links a.c-or{box-shadow:0 0 7px #ff6a00,0 0 22px -1px rgba(255,106,0,.75),inset 0 0 12px -3px #ff6a00}
+.btn.or{text-shadow:0 0 10px #ff6a00}
+h2.gl{text-shadow:0 0 8px color-mix(in srgb,currentColor 45%,transparent),0 0 24px color-mix(in srgb,currentColor 60%,transparent)}
+.cform input,.cform textarea,.topics i,.chan button{border-color:rgba(34,243,255,.65)!important;box-shadow:0 0 8px rgba(34,243,255,.25)}
+.cform input:focus,.cform textarea:focus{border-color:var(--cy)!important;box-shadow:0 0 14px rgba(34,243,255,.5)}
 .topics input:checked + i{border-color:var(--mg)!important;box-shadow:0 0 12px rgba(255,38,38,.45)}
 /* top page buttons: colors cycle through the neon set on hover */
 .hbtns .btn:hover,.hbtns .btn:focus-visible{animation:neoncycle .8s steps(1) infinite;transform:translateY(-2px)}
@@ -167,7 +170,7 @@ h1 i{font-style:normal;display:inline-block;opacity:0;animation:flick .5s steps(
 .loc{color:var(--dim);margin:0 0 28px}
 .loc b{color:var(--or);font-weight:400}
 .sticker{position:absolute;right:-30px;bottom:-30px;z-index:2;width:clamp(110px,12vw,170px);aspect-ratio:1;border-radius:50%;overflow:hidden;
-  box-shadow:0 0 0 5px var(--bg),0 0 0 7.5px var(--mg),0 0 0 10px var(--bg),0 0 0 12px var(--gr),0 0 60px rgba(255,38,38,.4);animation:spin-in 1s cubic-bezier(.3,1.4,.5,1) .4s both,slowspin 24s linear 1.4s infinite}
+  box-shadow:0 0 0 5px var(--bg),0 0 0 6.5px var(--mg),0 0 0 9px var(--bg),0 0 0 10.25px var(--gr),0 0 60px rgba(255,38,38,.4);animation:spin-in 1s cubic-bezier(.3,1.4,.5,1) .4s both,slowspin 24s linear 1.4s infinite}
 @keyframes slowspin{to{transform:rotate(360deg)}}
 .sticker img{width:100%;height:100%;object-fit:cover}
 @keyframes spin-in{0%{opacity:0;transform:rotate(-200deg) scale(.4)}100%{opacity:1;transform:none}}
@@ -269,6 +272,7 @@ h1 i{font-style:normal;display:inline-block;opacity:0;animation:flick .5s steps(
 .topics input:checked + i{border-color:var(--mg);color:var(--bg);background:var(--mg);box-shadow:0 0 14px rgba(255,38,38,.45)}
 .topics input:focus-visible + i{outline:2px solid var(--cy)}
 .send{align-self:flex-start}
+#contact .btn.send,#contact .btn.send:hover{border-color:var(--cy);box-shadow:0 0 8px rgba(34,243,255,.6),0 0 20px rgba(34,243,255,.25)}
 .tx{font-size:13px;color:var(--gr);min-height:18px;white-space:pre;margin-top:-4px}
 #contact .head{margin-bottom:16px}
 #contact footer{margin-top:18px;padding-top:14px}
@@ -308,7 +312,7 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   /* no menu bar on phones: every page gets a neon button on the top page instead */
   :root{--nav:0px}
   header{display:none}
-  .homebtn{display:block;position:fixed;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;border-radius:50%;overflow:hidden;border:1.5px solid var(--mg);box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--gr),0 0 16px rgba(255,38,38,.5);opacity:0;visibility:hidden;transform:scale(.4);transition:opacity .25s,transform .25s,visibility .25s}
+  .homebtn{display:block;position:fixed;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;border-radius:50%;overflow:hidden;border:1px solid var(--mg);box-shadow:0 0 0 1.5px var(--bg),0 0 0 2.5px var(--gr),0 0 16px rgba(255,38,38,.5);opacity:0;visibility:hidden;transform:scale(.4);transition:opacity .25s,transform .25s,visibility .25s}
   .homebtn.show{opacity:1;visibility:visible;transform:none}
   .homebtn img{display:block;width:100%;height:100%;object-fit:cover;animation:igspin 8s linear infinite}
   .btns .btn{padding:10px 14px;font-size:13px}
@@ -424,7 +428,7 @@ html.gated .gate{display:grid}
 .gate .stage{position:relative;display:grid;place-items:center;gap:84px;z-index:1}
 .gbtn{all:unset;position:relative;cursor:pointer;width:min(62vw,340px);aspect-ratio:1;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
 .gbtn img{width:100%;height:100%;border-radius:50%;object-fit:cover;position:relative;z-index:2;
-  box-shadow:0 0 0 6px var(--bg),0 0 0 9px var(--mg),0 0 0 12px var(--bg),0 0 0 14.5px var(--gr),0 0 80px rgba(255,38,38,.55),0 0 140px rgba(34,243,255,.35);animation:gbob 2.2s ease-in-out infinite}
+  box-shadow:0 0 0 6px var(--bg),0 0 0 8px var(--mg),0 0 0 11px var(--bg),0 0 0 12.5px var(--gr),0 0 80px rgba(255,38,38,.55),0 0 140px rgba(34,243,255,.35);animation:gbob 2.2s ease-in-out infinite}
 .gbtn:hover img,.gbtn:focus-visible img{animation:gbob 2.2s ease-in-out infinite,gjit .25s steps(2) infinite}
 @keyframes gbob{50%{transform:translateY(-10px) rotate(4deg) scale(1.03)}}
 @keyframes gjit{50%{filter:drop-shadow(5px 0 0 var(--mg)) drop-shadow(-5px 0 0 var(--cy))}}
@@ -495,14 +499,14 @@ html.gated .gate{display:grid}
       </div>
       <p class="loc rv" style="--d:3">&gt; Los Angeles, CA</p>
       <div class="btns hbtns rv" style="--d:4">
-        <a class="btn or" href="#music" data-go="1">Listen</a>
-        <a class="btn or" href="#game" data-go="2">Play The Game</a>
+        <a class="btn" href="#music" data-go="1">Listen</a>
+        <a class="btn" href="#game" data-go="2">Play The Game</a>
         <span class="br" aria-hidden="true"></span>
         <a class="btn gr ph" href="#photos" data-go="3">Photos</a>
         <a class="btn gr" href="#merch" data-go="4">Merch</a>
         <a class="btn mg ph" href="#insta" data-go="5">Insta</a>
         <a class="btn mg ph" href="#shows" data-go="6">Shows</a>
-        <a class="btn" href="#contact" data-go="7">Contact</a>
+        <a class="btn or" href="#contact" data-go="7">Contact</a>
       </div>
     </div>
    </div>
@@ -818,7 +822,7 @@ function fit() {
     y += el.offsetHeight; });
 }
 // music -> game: CRT blowout. the music page dies like an old TV, static + glitch takes over, then the game powers on
-const CZ = ["#22f3ff", "#ff2626", "#ffdd00", "#ff9500"];
+const CZ = ["#22f3ff", "#ff2626", "#ffdd00", "#ff9321"];
 let noiseCv = null;
 function crazy() {
   const cv = document.getElementById("crazy"), mu = document.getElementById("music"), mw = mu.querySelector(":scope > .wrap");
@@ -886,7 +890,7 @@ function crazy() {
   } else { cab.style.removeProperty("transform"); cab.style.filter = ""; }
 }
 // merch -> insta: hacker pixel madness. insta shows up block by block through neon static
-const PIXC = ["#22f3ff", "#ff2626", "#ffdd00", "#ff9500", "#ffffff"];
+const PIXC = ["#22f3ff", "#ff2626", "#ffdd00", "#ff9321", "#ffffff"];
 function pixel() {
   const me = document.getElementById("insta"), cv = document.getElementById("pixfx"), sp = document.querySelector("#pix .spacer");
   const pw = document.querySelector("#merch > .wrap");
@@ -1110,7 +1114,7 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
 // ===== photo viewer =====
 (() => {
   const v = document.getElementById("view"), im = v.querySelector("img"), n = v.querySelector(".vc"), figs = [...document.querySelectorAll("#photos .photos figure")];
-  const COL = ["#ff2626", "#22f3ff", "#ffdd00", "#ff9500"];
+  const COL = ["#ff2626", "#22f3ff", "#ffdd00", "#ff9321"];
   let at = 0, sx = null, swiped = false;
   const isOpen = () => v.classList.contains("open");
   const show = i => {
@@ -1144,7 +1148,7 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
 // ===== neon juice: every click bursts, splats and drips =====
 (() => {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const cv = document.getElementById("juice"), g = cv.getContext("2d"), COL = ["#22f3ff", "#ff2626", "#ffdd00", "#ff9500"];
+  const cv = document.getElementById("juice"), g = cv.getContext("2d"), COL = ["#22f3ff", "#ff2626", "#ffdd00", "#ff9321"];
   let P = [], run = false, last = 0;
   const R = (a, b) => a + Math.random() * (b - a);
   function burst(x, y) {
