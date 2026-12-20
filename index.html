@@ -16,7 +16,7 @@
 :root{
   --bg:#070708; --panel:#111215; --line:#2a2d32;
   /* logo colors: neon blue (cy), red (mg), boot yellow (gr), plus orange (or) */
-  --cy:#22f3ff; --mg:#ff2626; --gr:#ffdd00; --or:#ffab2e;
+  --cy:#22f3ff; --mg:#ff2626; --gr:#ffdd00; --or:#ff7a00;
   --ink:#ffffff; --dim:#a2a8ad;
   --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
   --big:"Bungee", Impact, sans-serif;
@@ -424,7 +424,7 @@ html.gated .gate{display:grid}
 .gate .stage{position:relative;display:grid;place-items:center;gap:84px;z-index:1}
 .gbtn{all:unset;position:relative;cursor:pointer;width:min(62vw,340px);aspect-ratio:1;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
 .gbtn img{width:100%;height:100%;border-radius:50%;object-fit:cover;position:relative;z-index:2;
-  box-shadow:0 0 0 6px var(--bg),0 0 0 8px var(--mg),0 0 0 11px var(--bg),0 0 0 12.5px var(--gr),0 0 80px rgba(255,38,38,.55),0 0 140px rgba(34,243,255,.35);animation:gbob 2.2s ease-in-out infinite}
+  box-shadow:0 0 80px rgba(255,38,38,.55),0 0 140px rgba(34,243,255,.35);animation:gbob 2.2s ease-in-out infinite}
 .gbtn:hover img,.gbtn:focus-visible img{animation:gbob 2.2s ease-in-out infinite,gjit .25s steps(2) infinite}
 @keyframes gbob{50%{transform:translateY(-10px) rotate(4deg) scale(1.03)}}
 @keyframes gjit{50%{filter:drop-shadow(5px 0 0 var(--mg)) drop-shadow(-5px 0 0 var(--cy))}}
@@ -630,7 +630,7 @@ html.gated .gate{display:grid}
     <div class="head"><h2 class="gl c-gr">CONTACT</h2><span class="tag rv">booking · press · merch · say hi</span></div>
     <div class="contact">
       <div class="term-win pop" style="--d:1">
-        <div class="bar"><i style="background:var(--mg)"></i><i style="background:var(--or)"></i><i style="background:var(--gr)"></i><b>open_channel</b><span class="live"><em></em>band is listening</span></div>
+        <div class="bar"><i style="background:var(--mg)"></i><i style="background:var(--cy)"></i><i style="background:var(--gr)"></i><b>open_channel</b><span class="live"><em></em>band is listening</span></div>
         <div class="term-body">
           <p class="c-dim"><span class="c-gr">bigfun@la</span>:<span class="c-cy">~</span>$ ./connect</p>
           <p class="chq">Pick a channel <span class="cursor"></span></p>
@@ -776,6 +776,7 @@ setInterval(() => { if (crazyOn && crazyLive) crazy(); }, 70); // keep the stati
 setInterval(() => { if (pixOn && pixLive) pixel(); }, 80); // keep the static crackling while paused mid-way
 const goM = location.search.match(/go=(\d)/);
 const HOLD = 0.45;
+const SWHOLD = 0.6; // shows page: pause before contact swipes in, in screen-heights
 const MHOLD = 0.4; // music page: pause at its bottom, in screen-heights
 const PIXHOLD = 0.6; // merch freezes this many screen-heights of scrolling before the pixel madness starts // how long the first pages pause, in screen-heights of scrolling
 // music + photos: pause when the page arrives, scroll through it, pause again at its bottom
@@ -802,7 +803,7 @@ function fit() {
   const dg = document.getElementById("diag"), sh = document.getElementById("shows"), ct = document.getElementById("contact"), sp = dg.querySelector(".spacer");
   ct.style.marginTop = ""; swipeOn = !still && !goM && ct.offsetHeight <= innerHeight - nav + 2 && sh.offsetHeight <= innerHeight - nav + 2;   // runs on any screen where both pages fit
   ct.style.marginTop = swipeOn ? -sh.offsetHeight + "px" : "";
-  sp.style.height = swipeOn ? innerHeight * 1.6 + "px" : "0px";
+  sp.style.height = swipeOn ? innerHeight * (1.6 + SWHOLD) + "px" : "0px";
   if (!swipeOn) { ct.style.clipPath = ""; ct.style.visibility = ""; }
   const px = document.getElementById("pix"), ph = document.getElementById("merch"), me = document.getElementById("insta"), psp = px.querySelector(".spacer");
   me.style.marginTop = ""; me.style.clipPath = ""; me.style.visibility = "";
@@ -813,12 +814,12 @@ function fit() {
   let y = 0; tops = [];
   [...document.querySelector("main").children].filter(el => el.matches(".panel") || el.querySelector(".panel")).forEach(el => {
     if (el === px) { tops.push(y); tops.push(pixOn ? y + ph.offsetHeight - (innerHeight - nav) + innerHeight * (1.02 + PIXHOLD) : y + ph.offsetHeight); }
-    else if (el === dg) { tops.push(y); tops.push(swipeOn ? y + innerHeight * 1.05 : y + sh.offsetHeight); }
+    else if (el === dg) { tops.push(y); tops.push(swipeOn ? y + innerHeight * (1.05 + SWHOLD) : y + sh.offsetHeight); }
     else tops.push(y);
     y += el.offsetHeight; });
 }
 // music -> game: CRT blowout. the music page dies like an old TV, static + glitch takes over, then the game powers on
-const CZ = ["#22f3ff", "#ff2626", "#ffdd00", "#ffab2e"];
+const CZ = ["#22f3ff", "#ff2626", "#ffdd00", "#ff7a00"];
 let noiseCv = null;
 function crazy() {
   const cv = document.getElementById("crazy"), mu = document.getElementById("music"), mw = mu.querySelector(":scope > .wrap");
@@ -886,7 +887,7 @@ function crazy() {
   } else { cab.style.removeProperty("transform"); cab.style.filter = ""; }
 }
 // merch -> insta: hacker pixel madness. insta shows up block by block through neon static
-const PIXC = ["#22f3ff", "#ff2626", "#ffdd00", "#ffab2e", "#ffffff"];
+const PIXC = ["#22f3ff", "#ff2626", "#ffdd00", "#ff7a00", "#ffffff"];
 function pixel() {
   const me = document.getElementById("insta"), cv = document.getElementById("pixfx"), sp = document.querySelector("#pix .spacer");
   const pw = document.querySelector("#merch > .wrap");
@@ -942,7 +943,7 @@ function onScroll() {
   if (swipeOn) {
     const dg = document.getElementById("diag"), c = document.getElementById("contact"), sl = c.querySelector(".slash");
     const sw = document.querySelector("#shows > .wrap"), nv = document.querySelector("header").offsetHeight;
-    const q = Math.min(1, Math.max(0, (nv - dg.getBoundingClientRect().top) / innerHeight));
+    const q = Math.min(1, Math.max(0, (nv - dg.getBoundingClientRect().top) / innerHeight - SWHOLD));
     const a = q * 122, W = c.offsetWidth, Hc = c.offsetHeight;
     c.style.clipPath = q >= 1 ? "" : `polygon(0 0,${a}% 0,${a - 22}% 100%,0 100%)`;
     c.style.visibility = q <= 0 ? "hidden" : "";
@@ -968,7 +969,7 @@ if (goM) panels.forEach((p, i) => { if (i !== +goM[1]) (p.closest('.pin') || p).
 const pM = location.search.match(/pix=([\d.]+)/); // test view: jump into the pixel transition
 if (pM) addEventListener("load", () => { fit(); const sp = document.querySelector("#pix .spacer"); scrollTo({ top: sp.getBoundingClientRect().top + scrollY - innerHeight + innerHeight * (PIXHOLD + +pM[1]), behavior: "instant" }); onScroll(); });
 const qM = location.search.match(/swipe=([\d.]+)/); // test view: jump into the contact swipe
-if (qM) addEventListener("load", () => { fit(); const d = document.getElementById("diag"); scrollTo(0, d.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight + innerHeight * +qM[1]); onScroll(); });
+if (qM) addEventListener("load", () => { fit(); const d = document.getElementById("diag"); scrollTo(0, d.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight + innerHeight * (SWHOLD + +qM[1])); onScroll(); });
 // ===== play each page's entrance once, when it shows up =====
 if (still || !("IntersectionObserver" in window)) panels.forEach(p => p.classList.add("in"));
 else {
@@ -1109,7 +1110,7 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
 // ===== photo viewer =====
 (() => {
   const v = document.getElementById("view"), im = v.querySelector("img"), n = v.querySelector(".vc"), figs = [...document.querySelectorAll("#photos .photos figure")];
-  const COL = ["#ff2626", "#22f3ff", "#ffdd00", "#ffab2e"];
+  const COL = ["#ff2626", "#22f3ff", "#ffdd00", "#ff7a00"];
   let at = 0, sx = null, swiped = false;
   const isOpen = () => v.classList.contains("open");
   const show = i => {
@@ -1143,7 +1144,7 @@ addEventListener("blur", () => setTimeout(() => { const a = document.activeEleme
 // ===== neon juice: every click bursts, splats and drips =====
 (() => {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const cv = document.getElementById("juice"), g = cv.getContext("2d"), COL = ["#22f3ff", "#ff2626", "#ffdd00", "#ffab2e"];
+  const cv = document.getElementById("juice"), g = cv.getContext("2d"), COL = ["#22f3ff", "#ff2626", "#ffdd00", "#ff7a00"];
   let P = [], run = false, last = 0;
   const R = (a, b) => a + Math.random() * (b - a);
   function burst(x, y) {
