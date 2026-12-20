@@ -44,10 +44,9 @@ nav a.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;heigh
 main{padding-top:var(--nav)}
 .panel{position:sticky;top:var(--nav);min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav));display:flex;flex-direction:column;justify-content:center;
   padding:32px 0 40px;background:var(--bg);overflow:hidden;
-  border-top:1px solid var(--line);box-shadow:0 -24px 60px rgba(0,0,0,.7)}
+  box-shadow:0 -24px 60px rgba(0,0,0,.7)}
 .panel > .wrap{transition:none;transform-origin:50% 0;will-change:transform,opacity}
 .panel.grid-bg{background-image:linear-gradient(rgba(34,243,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,243,255,.045) 1px,transparent 1px);background-size:40px 40px}
-.panel::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--cy),var(--mg),var(--gr),var(--or));opacity:.9}
 /* scanline wipe when a page arrives */
 .panel::after{content:"";position:absolute;left:0;right:0;top:-30%;height:30%;pointer-events:none;
   background:linear-gradient(180deg,transparent,rgba(34,243,255,.10) 70%,rgba(34,243,255,.35) 98%,transparent);opacity:0}
@@ -56,7 +55,6 @@ main{padding-top:var(--nav)}
 
 /* seamless pages: no divider line */
 #music,#game{border-top:0;box-shadow:none}
-#music::before,#game::before{display:none}
 /* diagonal entrance into contact */
 #contact{border-top:0;box-shadow:none;padding-top:20px;padding-bottom:16px;justify-content:center}
 #contact{z-index:3}
@@ -342,7 +340,7 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   #contact footer{margin-top:10px;gap:8px}}
 /* contact on phones: everything on one frozen screen */
 @media (max-width:520px){
-  #insta{justify-content:center;padding:24px 0}
+  #insta{justify-content:center;padding:20px 0 64px} /* sits a touch above center so it looks centered */
   .songpill{left:auto;right:12px;bottom:auto;top:12px;width:40px;height:40px;padding:0;gap:0;justify-content:center}
   .songpill b,.songpill span{font-size:0}
   /* top page: name + logo up high, buttons at the bottom, the band in between */
