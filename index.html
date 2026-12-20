@@ -353,8 +353,8 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   #top h1{font-size:clamp(60px,18.5vw,78px);transform-origin:left top}
   #top .sticker{width:84px}
   #top .loc{margin:24px 0 10px;text-shadow:0 0 8px #000,0 0 3px #000}
-  /* whole photo, nothing cropped, fading to black at the top and bottom */
-  #top .bgimg{top:calc(50svh - 60px - 33.4vw);bottom:auto;height:66.8vw;background-size:100% 100%;background-position:0 0;transform:none;animation:none;
+  /* nearly the whole photo (a sliver trimmed, mostly off the right), fading to black at the top and bottom */
+  #top .bgimg{top:max(104px,calc(50svh - 54px - 40vw));bottom:auto;height:80vw;background-size:auto 100%;background-position:25% 0;transform:none;animation:none;
     -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent)}
   #top .shade{background:none}
   #top .hbtns .btn:not(:hover):not(:focus-visible){background:rgba(7,6,13,.74)}
