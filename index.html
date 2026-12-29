@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>BIG FUN</title>
-<meta name="description" content="BIG FUN · Los Angeles, CA · music, merch, shows and the Big Fun game.">
+<meta name="description" content="BIG FUN · Los Angeles, CA · music, merch, shows and Buzz City, the Big Fun game.">
 <meta property="og:title" content="BIG FUN">
 <meta property="og:image" content="img/control-room.jpg">
 <link rel="icon" href="img/logo-cyan.jpg">
@@ -344,16 +344,43 @@ footer .links a:hover,footer .links a:focus-visible{animation:neoncycle .8s step
   .panel::after,h2.gl,#top .bgimg,.sticker,.sticker img,.cursor,.homebtn img{animation:none!important}
 }
 
-/* ===== the game: one tall phone-shaped screen ===== */
-#game{padding:24px 0}
-#game .cab{width:auto;height:calc(100vh - var(--nav) - 48px);height:calc(100svh - var(--nav) - 48px);max-height:844px;aspect-ratio:390/844;max-width:100%;margin:0 auto;border-radius:34px}
-#game .cab iframe{width:100%;height:100%;aspect-ratio:auto}
-@media (max-width:520px){
-  #game{padding:6px 0}
-  #game > .wrap{padding:0}
-  #game .cab{height:calc(100svh - 12px);border-radius:22px}
-  body.playing .homebtn,body.playing .songpill{display:none}
+/* ===== the game: a full-page poster; hitting Play fills the whole window ===== */
+#game{padding:0}
+#game > .wrap{max-width:none;padding:0}
+#game .cab{position:relative;width:100%;height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));margin:0;border:0;border-radius:0;box-shadow:none;background:#0b0616}
+#game .cab iframe{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.poster{position:absolute;inset:0;display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 60%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.poster:hover img{transform:scale(1.03)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,5,16,.86),rgba(7,5,16,.6) 28%,transparent 52%)}
+.poster .txt{z-index:1;position:absolute;left:max(28px,7vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start}
+.poster .name{font:clamp(60px,min(9.5vw,17vh),150px)/.92 var(--big);color:#fff;text-shadow:0 0 6px rgba(255,255,255,.7),0 0 24px #ff2bd6,0 0 60px #ff2bd6}
+.poster .name i{display:block;font-style:normal;color:var(--cy);text-shadow:0 0 6px rgba(255,255,255,.6),0 0 24px var(--cy),0 0 60px var(--cy)}
+.poster .star{margin:20px 0 26px;font-size:clamp(15px,1.4vw,20px);text-shadow:0 1px 6px #000,0 0 14px #000}
+.poster .btn{font-size:22px;padding:14px 38px;background:rgba(7,7,8,.75)}
+.poster:hover .btn{background:var(--gr);color:var(--bg)}
+.poster:focus-visible{outline:none}
+.poster:focus-visible .btn{outline:3px solid #fff;outline-offset:4px}
+.gx{position:absolute;right:14px;top:14px;z-index:2;font:700 14px var(--mono);color:#fff;background:rgba(7,7,8,.8);border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:10px 14px;cursor:pointer}
+@media (max-aspect-ratio:4/5){
+  .poster img{object-position:50% 70%}
+  .poster .txt{inset:0;transform:none;align-items:center;text-align:center;padding:9vh 20px calc(5vh + env(safe-area-inset-bottom))}
+  .poster .name{font-size:min(21vw,13vh)}
+  .poster .star{margin:14px 0 auto}
+  .poster::after{background:linear-gradient(rgba(7,5,16,.5),transparent 40%)}
 }
+@media (max-height:500px) and (min-aspect-ratio:4/5){
+  .poster .txt{top:12px;transform:none}
+  .poster .star{margin:8px 0 12px}
+  .poster .btn{font-size:17px;padding:9px 28px}
+}
+/* while playing: the game covers everything, header included */
+html.gaming{overflow:hidden}
+body.playing #game{z-index:1000;transform:none!important;filter:none!important}
+body.playing #game > .wrap{transform:none!important;opacity:1!important;will-change:auto}
+body.playing #game .cab{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:1000}
+body.playing #gameframe{pointer-events:auto!important}
+body.playing .poster,body.playing .homebtn,body.playing .songpill{display:none}
 
 /* ===== insta ===== */
 .ig{display:grid;grid-template-columns:minmax(0,300px) auto;gap:48px;justify-content:center;align-items:center}
@@ -556,10 +583,13 @@ html.gated .gate{display:grid}
   </div>
 </section></div>
 
-<div class="pin" data-hold="0.6"><section class="panel calm" id="game" aria-label="Big Fun game">
+<div class="pin" data-hold="0.6"><section class="panel calm" id="game" aria-label="Buzz City game">
   <div class="wrap">
     <div class="cab">
-      <iframe id="gameframe" src="game/index.html?v=slurp2" title="Big Fun: Brain Slurp game" loading="lazy" allow="autoplay"></iframe>
+      <button class="poster" id="poster" type="button" aria-label="Play Buzz City">
+        <picture><source media="(max-aspect-ratio:4/5)" srcset="img/buzz-tall.jpg"><img src="img/buzz-wide.jpg" alt="Buzz Shiteyear, a wobbly fly alien, standing in a neon city at night" loading="lazy"></picture>
+        <span class="txt"><span class="name">BUZZ<i>CITY</i></span><span class="star">starring Buzz Shiteyear</span><span class="btn gr">Play</span></span>
+      </button>
     </div>
   </div>
 </section></div>
@@ -757,17 +787,41 @@ RELEASES.forEach((r, i) => {
 });
 load(RELEASES.findIndex(r => r.t === "Happy Scary")); // the record that shows first
 
-// ===== game: hide the floating buttons during a round, pause it when scrolled away =====
-const gf = $("gameframe");
+// ===== game: Play loads Buzz City over the whole window, Exit takes it away again =====
+// It only loads when someone hits Play, so the rest of the page stays quick. The game saves itself.
+const GAME_SRC = "game/index.html?v=buzz1";
+const cabEl = document.querySelector("#game .cab"), poster = $("poster");
+let gf = null, songWasOn = false;
+function openGame() {
+  if (gf) return;
+  songWasOn = !pill.hidden && !isPaused();   // the game has its own music, so the song steps aside
+  pauseIntroSong();
+  if (otherMusic) { $("bc").src = $("bc").src; otherMusic = false; }   // stops the Bandcamp player too
+  document.documentElement.classList.add("gaming"); document.body.classList.add("playing");
+  cabEl.style.removeProperty("transform"); cabEl.style.filter = "";
+  gf = document.createElement("iframe");
+  gf.id = "gameframe"; gf.title = "Buzz City game"; gf.allow = "autoplay; fullscreen"; gf.allowFullscreen = true; gf.src = GAME_SRC;
+  gf.onload = () => gf && gf.focus();
+  const x = document.createElement("button");   // a way out while it loads; the game has its own exit after that
+  x.className = "gx"; x.type = "button"; x.textContent = "✕ Exit game"; x.onclick = closeGame;
+  cabEl.append(gf, x);
+}
+function closeGame() {
+  if (!gf) return;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
+  gf.remove(); gf = null; cabEl.querySelector(".gx")?.remove();
+  document.documentElement.classList.remove("gaming"); document.body.classList.remove("playing");
+  fit(); scrollTo({ top: tops[2], behavior: "instant" }); onScroll();
+  poster.focus({ preventScroll: true });
+  if (songWasOn) { if (usingYT()) yt.playVideo(); else song.play().catch(() => { }); }
+}
+poster.addEventListener("click", openGame);
+addEventListener("keydown", e => { if (e.key === "Escape") closeGame(); });
 addEventListener("message", e => {
-  if (e.source !== gf.contentWindow || !e.data || !e.data.bigfun) return;
-  const on = e.data.bigfun === "play" || e.data.bigfun === "ready";
-  document.body.classList.toggle("playing", on);
-  if (on && songDone && !otherMusic) replaySong();
+  if (!gf || e.source !== gf.contentWindow || !e.data) return;
+  if (e.data.bigfun === "ready") cabEl.querySelector(".gx")?.remove();
+  if (e.data.bigfun === "exit") closeGame();
 });
-new IntersectionObserver(e => {
-  if (gf.contentWindow) gf.contentWindow.postMessage({ bigfun: e[e.length - 1].intersectionRatio < .4 ? "away" : "back" }, "*");
-}, { threshold: [0, .4] }).observe(gf);
 
 // ===== contact form =====
 // Put the band's email between the quotes and messages go straight to it.
@@ -914,7 +968,7 @@ function crazy() {
     g.globalAlpha = 1;
   }
   // 3) the game cabinet powers on: dot, line, full picture
-  if (a > 0 && b < 1) {
+  if (a > 0 && b < 1 && !gf) {
     const on = C((b - 0.55) / 0.4), x = Math.max(0.01, C(on / 0.35)), y = Math.max(0.006, C((on - 0.3) / 0.7));
     cab.style.setProperty("transform", `scale(${x},${y})`, "important"); cab.style.filter = `brightness(${1 + (1 - on) * 2.5})`;
   } else { cab.style.removeProperty("transform"); cab.style.filter = ""; }
@@ -1107,16 +1161,14 @@ const isPaused = () => usingYT() ? !ytPlaying : song.paused;
 function setPill() { pill.classList.toggle("paused", isPaused()); pill.querySelector("span").textContent = isPaused() ? "play" : "pause"; }
 song.addEventListener("play", setPill); song.addEventListener("pause", setPill);
 song.addEventListener("ended", songOver);
-// the song doubles as the game's music: it keeps going during a round, and starts over if it runs out
-let songDone = false, otherMusic = false;
-function replaySong() { songDone = false; pill.hidden = false; if (usingYT()) { yt.seekTo(0, true); yt.unMute(); yt.playVideo(); } else { song.currentTime = 0; song.play().catch(() => { }); } }
-function songOver() { songDone = true; pill.hidden = true; if (document.body.classList.contains("playing")) replaySong(); }
+let otherMusic = false;
+function songOver() { pill.hidden = true; }
 function pauseIntroSong() { if (usingYT()) yt.pauseVideo(); else song.pause(); }
 pill.addEventListener("click", () => { if (!isPaused()) pauseIntroSong(); else if (usingYT()) { yt.unMute(); yt.playVideo(); } else song.play(); });
-// step aside when someone starts the Bandcamp player (not the game: the song is the game's music)
+// step aside when someone starts the Bandcamp player (the game pauses it by itself)
 let lastFrame = null;
 function checkFrame() {
-  const a = document.activeElement, f = a && a.tagName === "IFRAME" && a !== gf && !a.closest("#ytsong") ? a : null;
+  const a = document.activeElement, f = a && a.tagName === "IFRAME" && a.id !== "gameframe" && !a.closest("#ytsong") ? a : null;
   if (f && f !== lastFrame) { otherMusic = true; pauseIntroSong(); }
   lastFrame = f;
 }
